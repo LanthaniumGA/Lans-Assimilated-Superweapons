@@ -1,0 +1,55 @@
+lan_nuclear_arsenal_category = {
+    lan_pure_fission_decision = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 200
+        fire_only_once = yes
+        visible = { has_tech = nukes }
+        available = {
+            has_tech = nukes
+            NOT = { has_idea = lan_pure_fission_authorized }
+        }
+        complete_effect = { add_ideas = lan_pure_fission_authorized }
+        ai_will_do = { factor = 0 }
+    }
+
+    lan_thermonuclear_decision = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 350
+        fire_only_once = yes
+        visible = { has_tech = nukes }
+        available = {
+            has_tech = nukes
+            NOT = { has_idea = lan_thermonuclear_program }
+        }
+        complete_effect = { add_ideas = lan_thermonuclear_program }
+        ai_will_do = { factor = 0 }
+    }
+
+    lan_tsar_bomba_decision = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 750
+        fire_only_once = yes
+        visible = { has_tech = nukes }
+        available = {
+            has_tech = nukes
+            has_idea = lan_thermonuclear_program
+            NOT = { has_idea = lan_tsar_bomba_authorized }
+        }
+        complete_effect = { add_ideas = lan_tsar_bomba_authorized }
+        ai_will_do = { factor = 0 }
+    }
+
+    lan_antimatter_decision = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 1500
+        fire_only_once = yes
+        visible = { has_tech = nukes }
+        available = {
+            has_tech = nukes
+            has_idea = lan_tsar_bomba_authorized
+            NOT = { has_idea = lan_antimatter_authorized }
+        }
+        complete_effect = { add_ideas = lan_antimatter_authorized }
+        ai_will_do = { factor = 0 }
+    }
+}

@@ -1,0 +1,53 @@
+name: Static validation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Read package version
+        id: version
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import re
+          from pathlib import Path
+          descriptor = Path('Lans_Arsenal_LAS.mod').read_text(encoding='utf-8-sig')
+          match = re.search(r'(?m)^\s*version\s*=\s*"([^"\\\\]+)"\s*$', descriptor)
+          if not match:
+              raise SystemExit('External descriptor has no valid quoted version field.')
+          print(f"version={match.group(1)}")
+          PY
+
+      - name: Validate source
+        run: |
+          python tools/validate.py
+          python tools/validate_release.py
+
+      - name: Package release when binary assets are present
+        if: ${{ hashFiles('mod/sound/lan_arsenal_blast.wav') != '' && hashFiles('mod/thumbnail.png') != '' }}
+        run: python tools/package.py
+
+      - name: Upload installable package artifact
+        if: ${{ success() && hashFiles('dist/Lans_Arsenal_LAS_v*.zip') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: Lans_Arsenal_LAS_v${{ steps.version.outputs.version }}_installable
+          path: dist/Lans_Arsenal_LAS_v${{ steps.version.outputs.version }}.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Skip packaging for an incomplete source mirror
+        if: ${{ hashFiles('mod/sound/lan_arsenal_blast.wav') == '' || hashFiles('mod/thumbnail.png') == '' }}
+        run: |
+          echo "Release packaging skipped: WAV and/or thumbnail is not synchronized yet."

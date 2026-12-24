@@ -1,0 +1,376 @@
+types = {
+
+    lan_pure_fission_raid = {
+        category = nuclear_raids
+        custom_map_icon = GFX_raid_type_icon_nuclear_strike
+        target_icon = GFX_other_target_icon
+        target_loc_key = lan_pure_fission_raid_target_loc
+        command_power = 20
+        days_to_prepare = 20
+        ai_will_do = { base = 0 }
+        allowed = { }
+        visible = { has_idea = lan_pure_fission_authorized }
+        show_target = { NOT = { is_in_faction_with = FROM } }
+        available = { has_idea = lan_pure_fission_authorized }
+        launchable = { has_war_with = FROM }
+        target_type = { province = any }
+        starting_point = { types = { air_base } }
+        arrow = { type = air }
+        launch_sound = raid_launch_nuclear_strike
+        unit_requirements = {
+            equipment = {
+                type = { strategic_bomber }
+                amount = { min = 20 }
+            }
+        }
+        essential_equipment = { nukes = 1 }
+        nuke_type = nuclear_bomb
+
+        success_factors = {
+            # Guaranteed success; critical success remains a separate conditional outcome.
+            success = { base = 1.0 }
+            critical = { base = 0.12 }
+            disaster = { base = 0.0 }
+        }
+
+        success_levels = {
+            failure = {
+                actor_effects = {
+                    var:actor_country = { custom_effect_tooltip = raid_aborted_tt add_political_power = -50 }
+                    raid_damage_units = { plane_loss = 0.75 ratio = yes }
+                }
+            }
+            limited_success = {
+                custom_sound = lan_arsenal_sfx_pure_fission
+                actor_effects = {
+                    raid_damage_units = { plane_loss = 0.50 ratio = yes }
+                    raid_add_unit_experience = 0.10
+                }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_atomic days = 182 }
+                        lan_arsenal_pure_fission_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+}
+                visual_effect = { entity = "lan_pure_fission_nuke_entity" animation = "attack" }
+            }
+            success = {
+                custom_sound = lan_arsenal_sfx_pure_fission
+                actor_effects = {
+                    raid_damage_units = { plane_loss = 0.10 ratio = yes }
+                    raid_add_unit_experience = 0.35
+                }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_atomic days = 365 }
+                        lan_arsenal_pure_fission_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+}
+                visual_effect = { entity = "lan_pure_fission_nuke_entity" animation = "attack" }
+            }
+            critical_success = {
+                custom_sound = lan_arsenal_sfx_pure_fission
+                actor_effects = { raid_add_unit_experience = 0.50 }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_atomic days = 730 }
+                        lan_arsenal_pure_fission_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+}
+                visual_effect = { entity = "lan_pure_fission_nuke_entity" animation = "attack" }
+            }
+        }
+    }
+
+    lan_thermonuclear_raid = {
+        category = nuclear_raids
+        custom_map_icon = GFX_raid_type_icon_nuclear_strike
+        target_icon = GFX_other_target_icon
+        target_loc_key = lan_thermonuclear_raid_target_loc
+        command_power = 20
+        days_to_prepare = 20
+        ai_will_do = { base = 0 }
+        allowed = { }
+        visible = { has_idea = lan_thermonuclear_program }
+        show_target = { NOT = { is_in_faction_with = FROM } }
+        available = { has_idea = lan_thermonuclear_program }
+        launchable = { has_war_with = FROM }
+        target_type = { province = any }
+        starting_point = { types = { air_base } }
+        arrow = { type = air }
+        launch_sound = raid_launch_nuclear_strike
+unit_requirements = {
+            equipment = {
+                type = { strategic_bomber }
+                amount = { min = 35 }
+            }
+        }
+        essential_equipment = { nukes = 1 }
+        nuke_type = nuclear_bomb
+
+        success_factors = {
+            # Guaranteed success; critical success remains a separate conditional outcome.
+            success = { base = 1.0 }
+            critical = { base = 0.10 }
+            disaster = { base = 0.0 }
+        }
+
+        success_levels = {
+            failure = {
+                actor_effects = {
+                    var:actor_country = { custom_effect_tooltip = raid_aborted_tt add_political_power = -50 }
+                    raid_damage_units = { plane_loss = 0.75 ratio = yes }
+                }
+            }
+            limited_success = {
+                custom_sound = lan_arsenal_sfx_thermonuclear
+                actor_effects = {
+                    raid_damage_units = { plane_loss = 0.50 ratio = yes }
+                    raid_add_unit_experience = 0.10
+                }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_thermonuclear days = 912 }
+                        lan_arsenal_thermonuclear_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+                    var:target_state = { clr_state_flag = realistic_nukes_thermonuclear_target }
+}
+                visual_effect = { entity = "lan_thermonuclear_nuke_entity" animation = "attack" }
+            }
+            success = {
+                custom_sound = lan_arsenal_sfx_thermonuclear
+                actor_effects = {
+                    raid_damage_units = { plane_loss = 0.10 ratio = yes }
+                    raid_add_unit_experience = 0.35
+                }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_thermonuclear days = 1825 }
+                        lan_arsenal_thermonuclear_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+                    var:target_state = { clr_state_flag = realistic_nukes_thermonuclear_target }
+}
+                visual_effect = { entity = "lan_thermonuclear_nuke_entity" animation = "attack" }
+            }
+            critical_success = {
+                custom_sound = lan_arsenal_sfx_thermonuclear
+                actor_effects = { raid_add_unit_experience = 0.50 }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_thermonuclear days = 3650 }
+                        lan_arsenal_thermonuclear_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+                    var:target_state = { clr_state_flag = realistic_nukes_thermonuclear_target }
+}
+                visual_effect = { entity = "lan_thermonuclear_nuke_entity" animation = "attack" }
+            }
+        }
+    }
+
+    lan_tsar_bomba_raid = {
+        category = nuclear_raids
+        custom_map_icon = GFX_raid_type_icon_nuclear_strike
+        target_icon = GFX_other_target_icon
+        target_loc_key = lan_tsar_bomba_raid_target_loc
+        command_power = 20
+        days_to_prepare = 20
+        ai_will_do = { base = 0 }
+        allowed = { }
+        visible = { has_idea = lan_tsar_bomba_authorized }
+        show_target = { NOT = { is_in_faction_with = FROM } }
+        available = { has_idea = lan_tsar_bomba_authorized }
+        launchable = { has_war_with = FROM }
+        target_type = { province = any }
+        starting_point = { types = { air_base } }
+        arrow = { type = air }
+        launch_sound = raid_launch_nuclear_strike
+unit_requirements = {
+            equipment = {
+                type = { strategic_bomber }
+                amount = { min = 60 }
+            }
+        }
+        essential_equipment = { nukes = 1 }
+        nuke_type = nuclear_bomb
+
+        success_factors = {
+            # Guaranteed success; critical success remains a separate conditional outcome.
+            success = { base = 1.0 }
+            critical = { base = 0.08 }
+            disaster = { base = 0.0 }
+        }
+
+        success_levels = {
+            failure = {
+                actor_effects = {
+                    var:actor_country = { custom_effect_tooltip = raid_aborted_tt add_political_power = -50 }
+                    raid_damage_units = { plane_loss = 0.75 ratio = yes }
+                }
+            }
+            limited_success = {
+                custom_sound = lan_arsenal_sfx_tsar_bomba
+                actor_effects = {
+                    raid_damage_units = { plane_loss = 0.50 ratio = yes }
+                    raid_add_unit_experience = 0.10
+                }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_thermonuclear days = 1825 }
+                        lan_arsenal_tsar_bomba_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+                    var:target_state = { clr_state_flag = realistic_nukes_thermonuclear_target }
+}
+                visual_effect = { entity = "lan_tsar_bomba_nuke_entity" animation = "attack" }
+            }
+            success = {
+                custom_sound = lan_arsenal_sfx_tsar_bomba
+                actor_effects = {
+                    raid_damage_units = { plane_loss = 0.10 ratio = yes }
+                    raid_add_unit_experience = 0.35
+                }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_thermonuclear days = 3650 }
+                        lan_arsenal_tsar_bomba_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+                    var:target_state = { clr_state_flag = realistic_nukes_thermonuclear_target }
+}
+                visual_effect = { entity = "lan_tsar_bomba_nuke_entity" animation = "attack" }
+            }
+            critical_success = {
+                custom_sound = lan_arsenal_sfx_tsar_bomba
+                actor_effects = { raid_add_unit_experience = 0.50 }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_thermonuclear days = 7300 }
+                        lan_arsenal_tsar_bomba_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+                    var:target_state = { clr_state_flag = realistic_nukes_thermonuclear_target }
+}
+                visual_effect = { entity = "lan_tsar_bomba_nuke_entity" animation = "attack" }
+            }
+        }
+    }
+
+    lan_antimatter_raid = {
+        category = nuclear_raids
+        custom_map_icon = GFX_raid_type_icon_nuclear_strike
+        target_icon = GFX_other_target_icon
+        target_loc_key = lan_antimatter_raid_target_loc
+        command_power = 20
+        days_to_prepare = 20
+        ai_will_do = { base = 0 }
+        allowed = { }
+        visible = { has_idea = lan_antimatter_authorized }
+        show_target = { NOT = { is_in_faction_with = FROM } }
+        available = { has_idea = lan_antimatter_authorized }
+        launchable = { has_war_with = FROM }
+        target_type = { province = any }
+        starting_point = { types = { air_base } }
+        arrow = { type = air }
+        launch_sound = raid_launch_nuclear_strike
+unit_requirements = {
+            equipment = {
+                type = { strategic_bomber }
+                amount = { min = 100 }
+            }
+        }
+        essential_equipment = { nukes = 1 }
+        nuke_type = nuclear_bomb
+
+        success_factors = {
+            # Guaranteed success; critical success remains a separate conditional outcome.
+            success = { base = 1.0 }
+            critical = { base = 0.05 }
+            disaster = { base = 0.0 }
+        }
+
+        success_levels = {
+            failure = {
+                actor_effects = {
+                    var:actor_country = { custom_effect_tooltip = raid_aborted_tt add_political_power = -50 }
+                    raid_damage_units = { plane_loss = 0.75 ratio = yes }
+                }
+            }
+            limited_success = {
+                custom_sound = lan_arsenal_sfx_antimatter
+                actor_effects = {
+                    raid_damage_units = { plane_loss = 0.50 ratio = yes }
+                    raid_add_unit_experience = 0.10
+                }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_thermonuclear days = 1825 }
+                        lan_arsenal_antimatter_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+                    var:target_state = { clr_state_flag = realistic_nukes_thermonuclear_target }
+}
+                visual_effect = { entity = "lan_antimatter_nuke_entity" animation = "attack" }
+            }
+            success = {
+                custom_sound = lan_arsenal_sfx_antimatter
+                actor_effects = {
+                    raid_damage_units = { plane_loss = 0.10 ratio = yes }
+                    raid_add_unit_experience = 0.35
+                }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_thermonuclear days = 3650 }
+                        lan_arsenal_antimatter_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+                    var:target_state = { clr_state_flag = realistic_nukes_thermonuclear_target }
+}
+                visual_effect = { entity = "lan_antimatter_nuke_entity" animation = "attack" }
+            }
+            critical_success = {
+                custom_sound = lan_arsenal_sfx_antimatter
+                actor_effects = { raid_add_unit_experience = 0.50 }
+                victim_effects = {
+                    var:target_state = {
+                        add_dynamic_modifier = { modifier = fallout_thermonuclear days = 7300 }
+                        lan_arsenal_antimatter_blast = yes
+                    }
+                    var:actor_country = {
+                        launch_nuke = { province = var:ROOT.target_province use_nuke = no nuke_type = nuclear_bomb }
+}
+                    var:target_state = { clr_state_flag = realistic_nukes_thermonuclear_target }
+}
+                visual_effect = { entity = "lan_antimatter_nuke_entity" animation = "attack" }
+            }
+        }
+    }
+
+}

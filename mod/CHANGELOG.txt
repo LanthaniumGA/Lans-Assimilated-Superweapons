@@ -1,0 +1,20 @@
+LAN'S ARSENAL (L.A.S.) — VERSION 2.6.0
+
+- Set preparation time to 20 days and command power cost to 20 for all four raids.
+- Set the scripted base success factor to 1.0 and base disaster factor to 0.0. Critical-success factors remain 12%, 10%, 8% and 5%.
+- Retained the existing authorisation costs, bomber requirements and blast-ring tiers.
+- Corrected the building-damage calculations for non-shared building types.
+- Added synchronized dynamic-token entries for anti-air buildings and radar stations.
+- Kept the custom impact sound as an additional layer alongside the vanilla detonation sound.
+- Changed the three higher-tier explosions to use the game's large-nuke particle and entity assets.
+- Updated the package checks and release workflow.
+
+VERSION 2.5.9
+
+- Finalized the Lan's Arsenal name and launcher package.
+- Added tier-specific particle registrations for the nuclear cloud effects.
+
+VERSION 2.5.8
+
+- Added separate particle registrations for the main nuclear cloud and upper cloud.
+- Connected each raid's visual entity to its own particle registrations.

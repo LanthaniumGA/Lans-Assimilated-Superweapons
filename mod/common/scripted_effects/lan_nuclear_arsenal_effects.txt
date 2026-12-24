@@ -1,0 +1,498 @@
+# Non-shared state buildings interpret remove_building.level as an exact existing level,
+# not as a number of levels to remove. Calculate the new level and set it directly.
+lan_arsenal_reduce_nonshared_small = {
+    if = {
+        limit = { infrastructure > 0 }
+        set_temp_variable = { lan_arsenal_target_level = building_level@infrastructure }
+        subtract_from_temp_variable = { lan_arsenal_target_level = lan_arsenal_remove_amount }
+        if = {
+            limit = { check_variable = { var = lan_arsenal_target_level value = 0 compare = less_than } }
+            set_temp_variable = { lan_arsenal_target_level = 0 }
+        }
+        set_building_level = { type = infrastructure level = var:lan_arsenal_target_level instant_build = yes }
+    }
+    if = {
+        limit = { air_base > 0 }
+        set_temp_variable = { lan_arsenal_target_level = building_level@air_base }
+        subtract_from_temp_variable = { lan_arsenal_target_level = lan_arsenal_remove_amount }
+        if = {
+            limit = { check_variable = { var = lan_arsenal_target_level value = 0 compare = less_than } }
+            set_temp_variable = { lan_arsenal_target_level = 0 }
+        }
+        set_building_level = { type = air_base level = var:lan_arsenal_target_level instant_build = yes }
+    }
+}
+
+lan_arsenal_reduce_nonshared_large = {
+    if = {
+        limit = { anti_air_building > 0 }
+        set_temp_variable = { lan_arsenal_target_level = building_level@anti_air_building }
+        subtract_from_temp_variable = { lan_arsenal_target_level = lan_arsenal_remove_amount }
+        if = {
+            limit = { check_variable = { var = lan_arsenal_target_level value = 0 compare = less_than } }
+            set_temp_variable = { lan_arsenal_target_level = 0 }
+        }
+        set_building_level = { type = anti_air_building level = var:lan_arsenal_target_level instant_build = yes }
+    }
+    if = {
+        limit = { radar_station > 0 }
+        set_temp_variable = { lan_arsenal_target_level = building_level@radar_station }
+        subtract_from_temp_variable = { lan_arsenal_target_level = lan_arsenal_remove_amount }
+        if = {
+            limit = { check_variable = { var = lan_arsenal_target_level value = 0 compare = less_than } }
+            set_temp_variable = { lan_arsenal_target_level = 0 }
+        }
+        set_building_level = { type = radar_station level = var:lan_arsenal_target_level instant_build = yes }
+    }
+    if = {
+        limit = { rocket_site > 0 }
+        set_temp_variable = { lan_arsenal_target_level = building_level@rocket_site }
+        subtract_from_temp_variable = { lan_arsenal_target_level = lan_arsenal_remove_amount }
+        if = {
+            limit = { check_variable = { var = lan_arsenal_target_level value = 0 compare = less_than } }
+            set_temp_variable = { lan_arsenal_target_level = 0 }
+        }
+        set_building_level = { type = rocket_site level = var:lan_arsenal_target_level instant_build = yes }
+    }
+    if = {
+        limit = { nuclear_reactor > 0 }
+        set_temp_variable = { lan_arsenal_target_level = building_level@nuclear_reactor }
+        subtract_from_temp_variable = { lan_arsenal_target_level = lan_arsenal_remove_amount }
+        if = {
+            limit = { check_variable = { var = lan_arsenal_target_level value = 0 compare = less_than } }
+            set_temp_variable = { lan_arsenal_target_level = 0 }
+        }
+        set_building_level = { type = nuclear_reactor level = var:lan_arsenal_target_level instant_build = yes }
+    }
+}
+
+lan_arsenal_remove_buildings_5 = {
+    # Non-shared buildings are reduced through current-level arithmetic; shared
+    # factories/refineries use remove_building's amount semantics.
+    set_temp_variable = { lan_arsenal_remove_amount = 1 }
+    lan_arsenal_reduce_nonshared_small = yes
+    set_temp_variable = { lan_arsenal_remove_amount = 5 }
+    lan_arsenal_reduce_nonshared_large = yes
+    if = {
+        limit = { arms_factory > 0 }
+        remove_building = { type = arms_factory level = 5 }
+    }
+    if = {
+        limit = { industrial_complex > 0 }
+        remove_building = { type = industrial_complex level = 5 }
+    }
+    if = {
+        limit = { dockyard > 0 }
+        remove_building = { type = dockyard level = 5 }
+    }
+    if = {
+        limit = { synthetic_refinery > 0 }
+        remove_building = { type = synthetic_refinery level = 5 }
+    }
+    if = {
+        limit = { fuel_silo > 0 }
+        remove_building = { type = fuel_silo level = 5 }
+    }
+}
+
+lan_arsenal_remove_buildings_10 = {
+    # Non-shared buildings are reduced through current-level arithmetic; shared
+    # factories/refineries use remove_building's amount semantics.
+    set_temp_variable = { lan_arsenal_remove_amount = 1 }
+    lan_arsenal_reduce_nonshared_small = yes
+    set_temp_variable = { lan_arsenal_remove_amount = 10 }
+    lan_arsenal_reduce_nonshared_large = yes
+    if = {
+        limit = { arms_factory > 0 }
+        remove_building = { type = arms_factory level = 10 }
+    }
+    if = {
+        limit = { industrial_complex > 0 }
+        remove_building = { type = industrial_complex level = 10 }
+    }
+    if = {
+        limit = { dockyard > 0 }
+        remove_building = { type = dockyard level = 10 }
+    }
+    if = {
+        limit = { synthetic_refinery > 0 }
+        remove_building = { type = synthetic_refinery level = 10 }
+    }
+    if = {
+        limit = { fuel_silo > 0 }
+        remove_building = { type = fuel_silo level = 10 }
+    }
+}
+
+lan_arsenal_remove_buildings_15 = {
+    # Non-shared buildings are reduced through current-level arithmetic; shared
+    # factories/refineries use remove_building's amount semantics.
+    set_temp_variable = { lan_arsenal_remove_amount = 1 }
+    lan_arsenal_reduce_nonshared_small = yes
+    set_temp_variable = { lan_arsenal_remove_amount = 15 }
+    lan_arsenal_reduce_nonshared_large = yes
+    if = {
+        limit = { arms_factory > 0 }
+        remove_building = { type = arms_factory level = 15 }
+    }
+    if = {
+        limit = { industrial_complex > 0 }
+        remove_building = { type = industrial_complex level = 15 }
+    }
+    if = {
+        limit = { dockyard > 0 }
+        remove_building = { type = dockyard level = 15 }
+    }
+    if = {
+        limit = { synthetic_refinery > 0 }
+        remove_building = { type = synthetic_refinery level = 15 }
+    }
+    if = {
+        limit = { fuel_silo > 0 }
+        remove_building = { type = fuel_silo level = 15 }
+    }
+}
+
+lan_arsenal_remove_buildings_25 = {
+    # Non-shared buildings are reduced through current-level arithmetic; shared
+    # factories/refineries use remove_building's amount semantics.
+    set_temp_variable = { lan_arsenal_remove_amount = 2 }
+    lan_arsenal_reduce_nonshared_small = yes
+    set_temp_variable = { lan_arsenal_remove_amount = 25 }
+    lan_arsenal_reduce_nonshared_large = yes
+    if = {
+        limit = { arms_factory > 0 }
+        remove_building = { type = arms_factory level = 25 }
+    }
+    if = {
+        limit = { industrial_complex > 0 }
+        remove_building = { type = industrial_complex level = 25 }
+    }
+    if = {
+        limit = { dockyard > 0 }
+        remove_building = { type = dockyard level = 25 }
+    }
+    if = {
+        limit = { synthetic_refinery > 0 }
+        remove_building = { type = synthetic_refinery level = 25 }
+    }
+    if = {
+        limit = { fuel_silo > 0 }
+        remove_building = { type = fuel_silo level = 25 }
+    }
+}
+
+lan_arsenal_remove_buildings_50 = {
+    # Non-shared buildings are reduced through current-level arithmetic; shared
+    # factories/refineries use remove_building's amount semantics.
+    set_temp_variable = { lan_arsenal_remove_amount = 5 }
+    lan_arsenal_reduce_nonshared_small = yes
+    set_temp_variable = { lan_arsenal_remove_amount = 50 }
+    lan_arsenal_reduce_nonshared_large = yes
+    if = {
+        limit = { arms_factory > 0 }
+        remove_building = { type = arms_factory level = 50 }
+    }
+    if = {
+        limit = { industrial_complex > 0 }
+        remove_building = { type = industrial_complex level = 50 }
+    }
+    if = {
+        limit = { dockyard > 0 }
+        remove_building = { type = dockyard level = 50 }
+    }
+    if = {
+        limit = { synthetic_refinery > 0 }
+        remove_building = { type = synthetic_refinery level = 50 }
+    }
+    if = {
+        limit = { fuel_silo > 0 }
+        remove_building = { type = fuel_silo level = 50 }
+    }
+}
+
+lan_arsenal_remove_buildings_12 = {
+    # Non-shared buildings are reduced through current-level arithmetic; shared
+    # factories/refineries use remove_building's amount semantics.
+    set_temp_variable = { lan_arsenal_remove_amount = 1 }
+    lan_arsenal_reduce_nonshared_small = yes
+    set_temp_variable = { lan_arsenal_remove_amount = 12 }
+    lan_arsenal_reduce_nonshared_large = yes
+    if = {
+        limit = { arms_factory > 0 }
+        remove_building = { type = arms_factory level = 12 }
+    }
+    if = {
+        limit = { industrial_complex > 0 }
+        remove_building = { type = industrial_complex level = 12 }
+    }
+    if = {
+        limit = { dockyard > 0 }
+        remove_building = { type = dockyard level = 12 }
+    }
+    if = {
+        limit = { synthetic_refinery > 0 }
+        remove_building = { type = synthetic_refinery level = 12 }
+    }
+    if = {
+        limit = { fuel_silo > 0 }
+        remove_building = { type = fuel_silo level = 12 }
+    }
+}
+
+lan_arsenal_zero_province_structures = {
+    # Safe provincial building edits. Railways and supply hubs are intentionally excluded:
+    # ordinary building-level effects on those systems can crash the game.
+    set_building_level = {
+        type = naval_base
+        level = 0
+        province = { all_provinces = yes level > 0 }
+    }
+    set_building_level = {
+        type = bunker
+        level = 0
+        province = { all_provinces = yes level > 0 }
+    }
+    set_building_level = {
+        type = coastal_bunker
+        level = 0
+        province = { all_provinces = yes level > 0 }
+    }
+}
+
+lan_arsenal_clear_blast_markers = {
+    every_state = {
+        limit = {
+            OR = {
+                has_state_flag = lan_arsenal_blast_center
+                has_state_flag = lan_arsenal_blast_ring_1
+                has_state_flag = lan_arsenal_blast_ring_2
+                has_state_flag = lan_arsenal_blast_ring_3
+                has_state_flag = lan_arsenal_blast_ring_4
+            }
+        }
+        clr_state_flag = lan_arsenal_blast_center
+        clr_state_flag = lan_arsenal_blast_ring_1
+        clr_state_flag = lan_arsenal_blast_ring_2
+        clr_state_flag = lan_arsenal_blast_ring_3
+        clr_state_flag = lan_arsenal_blast_ring_4
+    }
+}
+
+lan_arsenal_pure_fission_blast_apply = {
+    set_state_flag = lan_arsenal_blast_center
+    every_neighbor_state = {
+        limit = { NOT = { has_state_flag = lan_arsenal_blast_center } }
+        set_state_flag = lan_arsenal_blast_ring_1
+        lan_arsenal_remove_buildings_5 = yes
+        controller = {
+            random_list = {
+                50 = { damage_units = { state = PREV str_damage = 0.10 org_damage = 0.10 ratio = yes army = yes navy = yes } }
+                50 = { damage_units = { state = PREV str_damage = 0.20 org_damage = 0.20 ratio = yes army = yes navy = yes } }
+            }
+        }
+    }
+    lan_arsenal_clear_blast_markers = yes
+}
+
+lan_arsenal_thermonuclear_blast_apply = {
+    # Buff Nukes checks this exact state flag in its on_nuke_drop hook.
+    # We set it directly instead of calling bathe_in_hellfire_thermonuclear,
+    # because that scripted effect already applies its own neighbouring-state
+    # damage. Our ring traversal below replaces that portion and avoids stacking it twice.
+    set_state_flag = realistic_nukes_thermonuclear_target
+    set_state_flag = lan_arsenal_blast_center
+
+    every_neighbor_state = {
+        limit = { NOT = { has_state_flag = lan_arsenal_blast_center } }
+        set_state_flag = lan_arsenal_blast_ring_1
+        lan_arsenal_remove_buildings_50 = yes
+        lan_arsenal_zero_province_structures = yes
+        controller = {
+            random_list = {
+                50 = { damage_units = { state = PREV str_damage = 0.40 org_damage = 0.40 ratio = yes army = yes } }
+                50 = { damage_units = { state = PREV str_damage = 0.60 org_damage = 0.60 ratio = yes army = yes } }
+            }
+        }
+    }
+
+    every_neighbor_state = {
+        limit = { has_state_flag = lan_arsenal_blast_ring_1 }
+        every_neighbor_state = {
+            limit = {
+                NOT = { has_state_flag = lan_arsenal_blast_center }
+                NOT = { has_state_flag = lan_arsenal_blast_ring_1 }
+                NOT = { has_state_flag = lan_arsenal_blast_ring_2 }
+            }
+            set_state_flag = lan_arsenal_blast_ring_2
+            lan_arsenal_remove_buildings_25 = yes
+            lan_arsenal_zero_province_structures = yes
+        }
+    }
+
+    lan_arsenal_clear_blast_markers = yes
+}
+
+lan_arsenal_tsar_bomba_blast_apply = {
+    set_state_flag = realistic_nukes_thermonuclear_target
+    set_state_flag = lan_arsenal_blast_center
+
+    every_neighbor_state = {
+        limit = { NOT = { has_state_flag = lan_arsenal_blast_center } }
+        set_state_flag = lan_arsenal_blast_ring_1
+        lan_arsenal_remove_buildings_50 = yes
+        lan_arsenal_zero_province_structures = yes
+        controller = {
+            random_list = {
+                50 = { damage_units = { state = PREV str_damage = 0.40 org_damage = 0.40 ratio = yes army = yes } }
+                50 = { damage_units = { state = PREV str_damage = 0.60 org_damage = 0.60 ratio = yes army = yes } }
+            }
+        }
+    }
+
+    every_neighbor_state = {
+        limit = { has_state_flag = lan_arsenal_blast_ring_1 }
+        every_neighbor_state = {
+            limit = {
+                NOT = { has_state_flag = lan_arsenal_blast_center }
+                NOT = { has_state_flag = lan_arsenal_blast_ring_1 }
+                NOT = { has_state_flag = lan_arsenal_blast_ring_2 }
+            }
+            set_state_flag = lan_arsenal_blast_ring_2
+            lan_arsenal_remove_buildings_25 = yes
+            lan_arsenal_zero_province_structures = yes
+        }
+    }
+
+    every_neighbor_state = {
+        limit = { has_state_flag = lan_arsenal_blast_ring_1 }
+        every_neighbor_state = {
+            limit = { has_state_flag = lan_arsenal_blast_ring_2 }
+            every_neighbor_state = {
+                limit = {
+                    NOT = { has_state_flag = lan_arsenal_blast_center }
+                    NOT = { has_state_flag = lan_arsenal_blast_ring_1 }
+                    NOT = { has_state_flag = lan_arsenal_blast_ring_2 }
+                    NOT = { has_state_flag = lan_arsenal_blast_ring_3 }
+                }
+                set_state_flag = lan_arsenal_blast_ring_3
+                lan_arsenal_remove_buildings_15 = yes
+                controller = {
+                    random_list = {
+                        50 = { damage_units = { state = PREV str_damage = 0.10 org_damage = 0.10 ratio = yes army = yes navy = yes } }
+                        50 = { damage_units = { state = PREV str_damage = 0.20 org_damage = 0.20 ratio = yes army = yes navy = yes } }
+                    }
+                }
+            }
+        }
+    }
+
+    lan_arsenal_clear_blast_markers = yes
+}
+
+lan_arsenal_antimatter_blast_apply = {
+    set_state_flag = realistic_nukes_thermonuclear_target
+    set_state_flag = lan_arsenal_blast_center
+
+    every_neighbor_state = {
+        limit = { NOT = { has_state_flag = lan_arsenal_blast_center } }
+        set_state_flag = lan_arsenal_blast_ring_1
+        lan_arsenal_remove_buildings_50 = yes
+        lan_arsenal_zero_province_structures = yes
+        controller = {
+            random_list = {
+                50 = { damage_units = { state = PREV str_damage = 0.40 org_damage = 0.40 ratio = yes army = yes } }
+                50 = { damage_units = { state = PREV str_damage = 0.60 org_damage = 0.60 ratio = yes army = yes } }
+            }
+        }
+    }
+
+    every_neighbor_state = {
+        limit = { has_state_flag = lan_arsenal_blast_ring_1 }
+        every_neighbor_state = {
+            limit = {
+                NOT = { has_state_flag = lan_arsenal_blast_center }
+                NOT = { has_state_flag = lan_arsenal_blast_ring_1 }
+                NOT = { has_state_flag = lan_arsenal_blast_ring_2 }
+            }
+            set_state_flag = lan_arsenal_blast_ring_2
+            lan_arsenal_remove_buildings_25 = yes
+            lan_arsenal_zero_province_structures = yes
+        }
+    }
+
+    every_neighbor_state = {
+        limit = { has_state_flag = lan_arsenal_blast_ring_1 }
+        every_neighbor_state = {
+            limit = { has_state_flag = lan_arsenal_blast_ring_2 }
+            every_neighbor_state = {
+                limit = {
+                    NOT = { has_state_flag = lan_arsenal_blast_center }
+                    NOT = { has_state_flag = lan_arsenal_blast_ring_1 }
+                    NOT = { has_state_flag = lan_arsenal_blast_ring_2 }
+                    NOT = { has_state_flag = lan_arsenal_blast_ring_3 }
+                }
+                set_state_flag = lan_arsenal_blast_ring_3
+                lan_arsenal_remove_buildings_25 = yes
+                controller = {
+                    random_list = {
+                        50 = { damage_units = { state = PREV str_damage = 0.20 org_damage = 0.20 ratio = yes army = yes navy = yes } }
+                        50 = { damage_units = { state = PREV str_damage = 0.30 org_damage = 0.30 ratio = yes army = yes navy = yes } }
+                    }
+                }
+            }
+        }
+    }
+
+    every_neighbor_state = {
+        limit = { has_state_flag = lan_arsenal_blast_ring_1 }
+        every_neighbor_state = {
+            limit = { has_state_flag = lan_arsenal_blast_ring_2 }
+            every_neighbor_state = {
+                limit = { has_state_flag = lan_arsenal_blast_ring_3 }
+                every_neighbor_state = {
+                    limit = {
+                        NOT = { has_state_flag = lan_arsenal_blast_center }
+                        NOT = { has_state_flag = lan_arsenal_blast_ring_1 }
+                        NOT = { has_state_flag = lan_arsenal_blast_ring_2 }
+                        NOT = { has_state_flag = lan_arsenal_blast_ring_3 }
+                        NOT = { has_state_flag = lan_arsenal_blast_ring_4 }
+                    }
+                    set_state_flag = lan_arsenal_blast_ring_4
+                    lan_arsenal_remove_buildings_12 = yes
+                    controller = {
+                        random_list = {
+                            50 = { damage_units = { state = PREV str_damage = 0.08 org_damage = 0.08 ratio = yes army = yes navy = yes } }
+                            50 = { damage_units = { state = PREV str_damage = 0.15 org_damage = 0.15 ratio = yes army = yes navy = yes } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    lan_arsenal_clear_blast_markers = yes
+}
+
+# Raid-facing wrappers: keep internal blast calculations hidden while presenting a concise,
+# localisation-backed summary of the actual effects applied by each weapon.
+
+lan_arsenal_pure_fission_blast = {
+    custom_effect_tooltip = lan_arsenal_pure_fission_blast_tt
+    hidden_effect = { lan_arsenal_pure_fission_blast_apply = yes }
+}
+
+lan_arsenal_thermonuclear_blast = {
+    custom_effect_tooltip = lan_arsenal_thermonuclear_blast_tt
+    hidden_effect = { lan_arsenal_thermonuclear_blast_apply = yes }
+}
+
+lan_arsenal_tsar_bomba_blast = {
+    custom_effect_tooltip = lan_arsenal_tsar_bomba_blast_tt
+    hidden_effect = { lan_arsenal_tsar_bomba_blast_apply = yes }
+}
+
+lan_arsenal_antimatter_blast = {
+    custom_effect_tooltip = lan_arsenal_antimatter_blast_tt
+    hidden_effect = { lan_arsenal_antimatter_blast_apply = yes }
+}

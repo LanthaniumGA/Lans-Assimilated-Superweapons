@@ -1,0 +1,5 @@
+lan_nuclear_arsenal_category = {
+    icon = GFX_decision_generic_political_discourse
+    visible = { has_tech = nukes }
+    priority = 20
+}

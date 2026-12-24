@@ -1,0 +1,69 @@
+name: Publish L.A.S. release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: las-release-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # A release is published only by an explicitly marked main-branch commit.
+    if: startsWith(github.event.head_commit.message, '[release]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Derive version and confirm release notes exist
+        id: version
+        shell: bash
+        run: |
+          VERSION="$(python - <<'PY'
+          import re
+          from pathlib import Path
+
+          descriptor = Path('Lans_Arsenal_LAS.mod').read_text(encoding='utf-8-sig')
+          match = re.search(r'(?m)^\s*version\s*=\s*"([^"\\\\]+)"\s*$', descriptor)
+          if not match:
+              raise SystemExit('External descriptor has no valid quoted version field.')
+          print(match.group(1))
+          PY
+          )"
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid release version: $VERSION" >&2
+            exit 1
+          fi
+          TAG="v${VERSION}"
+          test -f "releases/${TAG}.md"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Validate source
+        run: |
+          python tools/validate.py
+          python tools/validate_release.py
+
+      - name: Build and verify the exact tagged package
+        env:
+          LAS_RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: python tools/package.py
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Lan's Arsenal (L.A.S) v${{ steps.version.outputs.version }}
+          body_path: releases/${{ steps.version.outputs.tag }}.md
+          files: dist/Lans_Arsenal_LAS_v${{ steps.version.outputs.version }}.zip
+          fail_on_unmatched_files: true
+          make_latest: true

@@ -1,0 +1,20 @@
+ideas = {
+    country = {
+        lan_pure_fission_authorized = {
+            picture = generic_research_bonus
+            removal_cost = -1
+        }
+        lan_thermonuclear_program = {
+            picture = generic_research_bonus
+            removal_cost = -1
+        }
+        lan_tsar_bomba_authorized = {
+            picture = generic_research_bonus
+            removal_cost = -1
+        }
+        lan_antimatter_authorized = {
+            picture = generic_research_bonus
+            removal_cost = -1
+        }
+    }
+}
