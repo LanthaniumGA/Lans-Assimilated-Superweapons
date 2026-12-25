@@ -41,6 +41,7 @@ types = {
                 }
             }
             limited_success = {
+                custom_sound = lan_arsenal_menu_sfx_pure_fission
                 actor_effects = {
                     raid_damage_units = { plane_loss = 0.50 ratio = yes }
                     raid_add_unit_experience = 0.10
@@ -57,6 +58,7 @@ types = {
                 visual_effect = { entity = "lan_pure_fission_nuke_entity" animation = "attack" }
             }
             success = {
+                custom_sound = lan_arsenal_menu_sfx_pure_fission
                 actor_effects = {
                     raid_damage_units = { plane_loss = 0.10 ratio = yes }
                     raid_add_unit_experience = 0.35
@@ -73,6 +75,7 @@ types = {
                 visual_effect = { entity = "lan_pure_fission_nuke_entity" animation = "attack" }
             }
             critical_success = {
+                custom_sound = lan_arsenal_menu_sfx_pure_fission
                 actor_effects = { raid_add_unit_experience = 0.50 }
                 victim_effects = {
                     var:target_state = {
@@ -129,6 +132,7 @@ unit_requirements = {
                 }
             }
             limited_success = {
+                custom_sound = lan_arsenal_menu_sfx_thermonuclear
                 actor_effects = {
                     raid_damage_units = { plane_loss = 0.50 ratio = yes }
                     raid_add_unit_experience = 0.10
@@ -146,6 +150,7 @@ unit_requirements = {
                 visual_effect = { entity = "lan_thermonuclear_nuke_entity" animation = "attack" }
             }
             success = {
+                custom_sound = lan_arsenal_menu_sfx_thermonuclear
                 actor_effects = {
                     raid_damage_units = { plane_loss = 0.10 ratio = yes }
                     raid_add_unit_experience = 0.35
@@ -163,6 +168,7 @@ unit_requirements = {
                 visual_effect = { entity = "lan_thermonuclear_nuke_entity" animation = "attack" }
             }
             critical_success = {
+                custom_sound = lan_arsenal_menu_sfx_thermonuclear
                 actor_effects = { raid_add_unit_experience = 0.50 }
                 victim_effects = {
                     var:target_state = {
@@ -220,6 +226,7 @@ unit_requirements = {
                 }
             }
             limited_success = {
+                custom_sound = lan_arsenal_menu_sfx_tsar_bomba
                 actor_effects = {
                     raid_damage_units = { plane_loss = 0.50 ratio = yes }
                     raid_add_unit_experience = 0.10
@@ -237,6 +244,7 @@ unit_requirements = {
                 visual_effect = { entity = "lan_tsar_bomba_nuke_entity" animation = "attack" }
             }
             success = {
+                custom_sound = lan_arsenal_menu_sfx_tsar_bomba
                 actor_effects = {
                     raid_damage_units = { plane_loss = 0.10 ratio = yes }
                     raid_add_unit_experience = 0.35
@@ -254,6 +262,7 @@ unit_requirements = {
                 visual_effect = { entity = "lan_tsar_bomba_nuke_entity" animation = "attack" }
             }
             critical_success = {
+                custom_sound = lan_arsenal_menu_sfx_tsar_bomba
                 actor_effects = { raid_add_unit_experience = 0.50 }
                 victim_effects = {
                     var:target_state = {
@@ -311,6 +320,7 @@ unit_requirements = {
                 }
             }
             limited_success = {
+                custom_sound = lan_arsenal_menu_sfx_antimatter
                 actor_effects = {
                     raid_damage_units = { plane_loss = 0.50 ratio = yes }
                     raid_add_unit_experience = 0.10
@@ -328,6 +338,7 @@ unit_requirements = {
                 visual_effect = { entity = "lan_antimatter_nuke_entity" animation = "attack" }
             }
             success = {
+                custom_sound = lan_arsenal_menu_sfx_antimatter
                 actor_effects = {
                     raid_damage_units = { plane_loss = 0.10 ratio = yes }
                     raid_add_unit_experience = 0.35
@@ -345,6 +356,7 @@ unit_requirements = {
                 visual_effect = { entity = "lan_antimatter_nuke_entity" animation = "attack" }
             }
             critical_success = {
+                custom_sound = lan_arsenal_menu_sfx_antimatter
                 actor_effects = { raid_add_unit_experience = 0.50 }
                 victim_effects = {
                     var:target_state = {
