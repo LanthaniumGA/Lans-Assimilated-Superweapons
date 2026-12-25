@@ -9,7 +9,7 @@ category = {
 }
 
 # Original impact layer for the four custom arsenal raids.
-# The base-game nuclear detonation audio is not replaced.
+# Custom entity blast audio uses the original impact layer; vanilla flash audio remains.
 
 sound = {
     name = lan_arsenal_blast_source
@@ -21,7 +21,8 @@ sound = {
 soundeffect = {
     name = lan_arsenal_sfx_pure_fission
     sounds = { sound = lan_arsenal_blast_source }
-    is3d = no
+    is3d = yes
+    falloff = falloff_nuke
     max_audible = 1
     max_audible_behaviour = fail
     volume = 0.28
@@ -30,7 +31,8 @@ soundeffect = {
 soundeffect = {
     name = lan_arsenal_sfx_thermonuclear
     sounds = { sound = lan_arsenal_blast_source }
-    is3d = no
+    is3d = yes
+    falloff = falloff_100
     max_audible = 1
     max_audible_behaviour = fail
     volume = 0.42
@@ -39,7 +41,8 @@ soundeffect = {
 soundeffect = {
     name = lan_arsenal_sfx_tsar_bomba
     sounds = { sound = lan_arsenal_blast_source }
-    is3d = no
+    is3d = yes
+    falloff = falloff_100
     max_audible = 1
     max_audible_behaviour = fail
     volume = 0.68
@@ -48,7 +51,8 @@ soundeffect = {
 soundeffect = {
     name = lan_arsenal_sfx_antimatter
     sounds = { sound = lan_arsenal_blast_source }
-    is3d = no
+    is3d = yes
+    falloff = falloff_100
     max_audible = 1
     max_audible_behaviour = fail
     volume = 0.90

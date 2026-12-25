@@ -11,7 +11,7 @@ entity = {
             time = 0.5
             particle = "lan_pure_fission_nuke_particle"
             keep_particle = yes
-            sound = { soundeffect = "nuke" }
+            sound = { soundeffect = "lan_arsenal_sfx_pure_fission" }
         }
         event = {
             node = nuke
@@ -36,7 +36,7 @@ entity = {
             time = 0.5
             particle = "lan_thermonuclear_nuke_particle"
             keep_particle = yes
-            sound = { soundeffect = "nuke_big_explosion_and_fire" }
+            sound = { soundeffect = "lan_arsenal_sfx_thermonuclear" }
         }
         event = {
             time = 4
@@ -62,7 +62,7 @@ entity = {
             time = 0.5
             particle = "lan_tsar_bomba_nuke_particle"
             keep_particle = yes
-            sound = { soundeffect = "nuke_big_explosion_and_fire" }
+            sound = { soundeffect = "lan_arsenal_sfx_tsar_bomba" }
         }
         event = {
             time = 4
@@ -88,7 +88,7 @@ entity = {
             time = 0.5
             particle = "lan_antimatter_nuke_particle"
             keep_particle = yes
-            sound = { soundeffect = "nuke_big_explosion_and_fire" }
+            sound = { soundeffect = "lan_arsenal_sfx_antimatter" }
         }
         event = {
             time = 4
