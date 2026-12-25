@@ -9,7 +9,7 @@
 5. The scripted base success factor is 1.0 and the base disaster factor is 0.0. Critical-success factors differ by raid.
 6. Each successful outcome calls `launch_nuke` with `use_nuke = no` and `nuke_type = nuclear_bomb`.
 7. Scripted effects apply the additional blast rings to neighbouring states.
-8. Successful outcomes call the raid's `custom_sound` entry and spawn the tier-specific visual entity.
+8. Successful outcomes request the tier-specific visual entity. Each entity emits its custom tier impact sound at the detonation event; the raid outcomes do not use `custom_sound` result-menu hooks. The three large-nuke tiers use their own scaled initial flash lights while retaining the vanilla flash sound.
 
 The game-wide raid-risk setting can modify final outcome calculations. The scripted base factors do not override those global settings.
 
@@ -29,6 +29,6 @@ These values are part of the v2.6.0 balance configuration.
 - The mod uses unique `lan_*` identifiers and does not replace vanilla nuclear raid definitions.
 - The nested `nuke_type` parameter in `launch_nuke` is used by vanilla nuclear raid definitions.
 - The base game defines `fallout_atomic` and `fallout_thermonuclear` in `common/dynamic_modifiers/wuw_dynamic_modifiers.txt` in HOI4 1.20.2.1.
-- Pure Fission uses the standard nuclear particle and entity assets. The three higher tiers use the large-nuke particle sources and entity structure.
+- Pure Fission uses the standard nuclear entity and particle sources at a 1.00 baseline. The three higher tiers use the big-nuke mesh and particle sources, with the root entity and both attached particle registrations set to 3.00, 8.00 and 12.00. Their initial light radius/falloff values follow the same tier multipliers.
 - Shared factory and refinery buildings use `remove_building`. Other supported buildings are reduced from their current level and clamped at zero before `set_building_level` is called.
-- The raid outcome also requests a visual entity after `launch_nuke`. The interaction between those two visual paths should be checked in the game.
+- The raid outcome requests a custom visual entity after `launch_nuke`. The built-in `launch_nuke` rendering/audio interaction remains an engine-level uncertainty; check for overlapping native visuals or sounds in-game.

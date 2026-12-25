@@ -13,7 +13,7 @@ Lan's Arsenal adds four nuclear bomber raids to Hearts of Iron IV: **Pure Fissio
 
 Each raid requires one ordinary nuclear bomb. The critical-success factors are 12%, 10%, 8% and 5%, respectively. Final raid outcomes can also be affected by the game's global raid-risk setting.
 
-The four raids have separate authorisation decisions and blast effects. The higher tiers use the game's large nuclear particle and entity assets. The mod also includes an additional impact-sound layer.
+The four raids have separate authorisation decisions and blast effects. Their nuclear visuals use a 1× / 3× / 8× / 12× scale progression: Pure Fission uses the standard nuclear assets, while the three higher tiers use the vanilla large-nuke assets. The entity, main blast, upper cloud and initial illumination are scaled together, preserving the same basic explosion proportions.\n\nThe custom impact sound is triggered by the detonation entity event rather than the raid-result menu. It uses 3D playback with tier-specific volume and distance profiles.
 
 ## Requirements
 
@@ -33,7 +33,7 @@ Do not extract the ZIP one directory above the `mod` folder.
 
 ## Notes
 
-The custom impact sound and tier-specific visual effects are included in the release. Their final playback and appearance have not been exhaustively checked across different systems and mod combinations.
+The custom detonation audio and tier-specific visual effects are included in the release. The configured scale values and asset references are source-validated; actual rendered sizes, sound playback, clipping and performance still require an in-game comparison at a fixed map zoom.
 
 
 ## Licence

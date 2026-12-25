@@ -26,3 +26,11 @@ Documents/Paradox Interactive/Hearts of Iron IV/mod/
 Keep the Lans_Arsenal_LAS_v2.6.0 folder and its matching .mod descriptor side by side. Enable Lan's Arsenal (L.A.S.) in the launcher.
 
 The mod uses the game's nuclear raid system and does not use the Götterdämmerung Special Projects framework.
+
+VISUAL AND AUDIO IMPLEMENTATION
+
+Pure Fission uses the standard vanilla nuclear entity and particle sources at the 1.00 baseline. Thermonuclear, Tsar Bomba and Antimatter use the vanilla big-nuke mesh and particle sources, with matching entity, main-particle and upper-particle scale values of 3.00, 8.00 and 12.00. Their initial big-nuke flash lights use corresponding tier-specific radius and falloff values.
+
+The custom tier impact sounds are attached to the detonation entity events. They are not attached to raid-result sound hooks. The large-nuke initial flash sound remains the vanilla sound effect.
+
+The final rendered sizes and audible playback still require in-game verification.

@@ -16,7 +16,7 @@ Use a separate test save and record the game version, enabled DLC and active mod
 7. Launch each raid and record the outcome.
 8. Inspect the target state and neighbouring states for each building category. Check for script errors in the game log.
 9. Confirm whether the custom impact sound plays alongside the vanilla detonation sound.
-10. Compare all four explosions at the same map zoom. Check the intended 1× / 3× / 8× / 12× progression, confirm that the main blast and upper cloud enlarge together without changing proportions, and record clipping or overlap with the native nuclear effect.
+10. Compare all four explosions at the same map zoom. Check the intended 1× / 3× / 8× / 12× progression, confirm that the main blast and upper cloud enlarge together without changing proportions, and record clipping or overlap with the native nuclear effect. Check the initial illumination progression separately from the actual particle/mesh size.
 11. Check the effects on units in affected states.
 12. Repeat with each supported nuclear compatibility mod enabled separately.
 
