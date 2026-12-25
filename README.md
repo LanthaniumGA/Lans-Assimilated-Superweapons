@@ -33,7 +33,7 @@ Do not extract the ZIP one directory above the `mod` folder.
 
 ## Notes
 
-The custom detonation audio and tier-specific visual effects are included in the release. The configured scale values and asset references are source-validated; actual rendered sizes, sound playback, clipping and performance still require an in-game comparison at a fixed map zoom.
+This mod was a clusterfuck of me learning how to mod hearts of iron 4 and reverse-engineering the source game files to understand how to nukesalot, if you are a better modder than i am, do feel free to make forks of this mod or improve it on your own! a fair disclaimer, i have used co-pilot to help me set up the repo, and extensive LLM use to find the code and resources i needed.
 
 
 ## Licence
