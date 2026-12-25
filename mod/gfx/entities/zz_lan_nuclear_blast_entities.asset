@@ -1,4 +1,5 @@
 # LAN'S ARSENAL — one explicit entity per weapon tier.
+# Root entity scale follows the same 1x / 3x / 8x / 12x ladder as both attached particle systems.
 # Each entity mirrors the corresponding vanilla nuclear entity structure.
 entity = {
     name = "lan_pure_fission_nuke_entity"
@@ -21,7 +22,7 @@ entity = {
             light = nuke_light
         }
     }
-    scale = 0.5
+    scale = 1.00
 }
 
 entity = {
@@ -47,7 +48,7 @@ entity = {
             light = nuke_flash
         }
     }
-    scale = 0.7
+    scale = 3.00
 }
 
 entity = {
@@ -73,7 +74,7 @@ entity = {
             light = nuke_flash
         }
     }
-    scale = 0.7
+    scale = 8.00
 }
 
 entity = {
@@ -99,5 +100,5 @@ entity = {
             light = nuke_flash
         }
     }
-    scale = 0.7
+    scale = 12.00
 }

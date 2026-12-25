@@ -7,6 +7,7 @@ LAN'S ARSENAL (L.A.S.) — VERSION 2.6.0
 - Added synchronized dynamic-token entries for anti-air buildings and radar stations.
 - Kept the custom impact sound as an additional layer alongside the vanilla detonation sound.
 - Changed the three higher-tier explosions to use the game's large-nuke particle and entity assets.
+- Applied a uniform 1× / 3× / 8× / 12× scale progression to each root entity and both attached particle registrations.
 - Updated the package checks and release workflow.
 
 VERSION 2.5.9

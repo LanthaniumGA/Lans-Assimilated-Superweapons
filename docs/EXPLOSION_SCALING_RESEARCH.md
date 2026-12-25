@@ -1,27 +1,31 @@
-# Nuclear visual effects
+# Nuclear visual scaling
 
 ## Vanilla visual sets
 
-Hearts of Iron IV 1.20.2.1 includes standard and large-nuke visual sets.
+Hearts of Iron IV 1.20.2.1 provides two nuclear visual sets:
 
-- The standard entity uses `nuke_mesh`, entity scale `0.5`, and the `nuke_file` / `nuke_top_file` particle sources.
-- The large-nuke entity uses `nuke_big_mesh`, entity scale `0.7`, and the `nuke_big_file` / `nuke_big_top_file` particle sources.
+- The standard entity uses `nuke_mesh`, with the `nuke_file` / `nuke_top_file` particle sources.
+- The large-nuke entity uses `nuke_big_mesh`, with the `nuke_big_file` / `nuke_big_top_file` particle sources.
 
-The large particle sources use a wider shockwave and larger plume structures than the standard sources. Both sets are registered by the game's particle definitions.
+Pure Fission uses the standard pair. Thermonuclear, Tsar Bomba and Antimatter use the large-nuke pair.
 
-## v2.6.0 visual setup
+## L.A.S. scale progression
 
-The mod registers a separate main-cloud and upper-cloud particle handle for each raid. Pure Fission uses the standard particle pair. Thermonuclear, Tsar Bomba and Antimatter use the large-nuke pair.
+The intended relative size progression is 1× / 3× / 8× / 12×, with 1.00 as the normal baseline. The same tier multiplier is applied to all three scale-bearing controls in each custom visual: the root entity, its main-blast particle registration, and its upper-cloud particle registration.
 
-| Raid | Main and upper particle sources | Registration scale | Entity mesh | Entity scale |
-|---|---|---:|---|---:|
-| Pure Fission | `nuke_file` / `nuke_top_file` | 2.00 | `nuke_mesh` | 0.5 |
-| Thermonuclear | `nuke_big_file` / `nuke_big_top_file` | 4.00 | `nuke_big_mesh` | 0.7 |
-| Tsar Bomba | `nuke_big_file` / `nuke_big_top_file` | 8.00 | `nuke_big_mesh` | 0.7 |
-| Antimatter | `nuke_big_file` / `nuke_big_top_file` | 12.00 | `nuke_big_mesh` | 0.7 |
+| Weapon | Main / upper particle sources | Root entity mesh | Root entity scale | Main particle scale | Upper particle scale |
+|---|---|---|---:|---:|---:|
+| Pure Fission | `nuke_file` / `nuke_top_file` | `nuke_mesh` | 1.00× | 1.00× | 1.00× |
+| Thermonuclear | `nuke_big_file` / `nuke_big_top_file` | `nuke_big_mesh` | 3.00× | 3.00× | 3.00× |
+| Tsar Bomba | `nuke_big_file` / `nuke_big_top_file` | `nuke_big_mesh` | 8.00× | 8.00× | 8.00× |
+| Antimatter | `nuke_big_file` / `nuke_big_top_file` | `nuke_big_mesh` | 12.00× | 12.00× | 12.00× |
 
-The scale values apply to the particle registrations. Entity scale is a separate setting.
+The core and upper-cloud registrations deliberately receive identical multipliers. This keeps their relative proportions unchanged rather than producing four differently shaped explosions. The particle source definitions themselves are not edited.
 
-## Validation
+## Separate illumination effects
 
-The source checks confirm that the particle handles, entity meshes and event references are present and linked to the expected vanilla assets. They do not measure the final on-screen size, clipping, culling or performance. Those details depend on the game renderer and should be checked in-game at a fixed map zoom.
+The entity events also reference vanilla light definitions, including `nuke_big_light` and `nuke_flash`. Light radius is configured separately from entity and particle scales and controls illumination, not the size of the blast particles. Those light definitions remain unchanged in this scaling pass; they are not counted as explosion-size controls.
+
+## Validation limits
+
+Static checks verify that the root entity and both attached particle registrations use the specified tier multiplier and that each tier still references the intended vanilla particle sources and mesh. They cannot prove the final rendered size or that the engine composes entity and particle scale multiplicatively, additively, or by another rule. The 1× / 3× / 8× / 12× values are therefore the configured scale progression; rendered size, clipping, culling and performance still require an in-game comparison at the same map zoom.

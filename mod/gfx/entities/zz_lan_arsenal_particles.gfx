@@ -1,26 +1,26 @@
 # LAN'S ARSENAL — tier-specific nuclear cloud registrations.
-# Pure Fission uses the standard vanilla system; higher tiers use the
-# dedicated vanilla big-nuke particle assets, retaining the requested multipliers.
+# Core and upper-cloud registrations use the same multiplier as the root entity,
+# preserving the vanilla proportions while scaling the complete explosion uniformly.
 objectTypes = {
     pdxparticle = {
         name = "lan_pure_fission_nuke_particle"
         type = "nuke_file"
-        scale = 2.00
+        scale = 1.00
     }
     pdxparticle = {
         name = "lan_pure_fission_nuke_top_particle"
         type = "nuke_top_file"
-        scale = 2.00
+        scale = 1.00
     }
     pdxparticle = {
         name = "lan_thermonuclear_nuke_particle"
         type = "nuke_big_file"
-        scale = 4.00
+        scale = 3.00
     }
     pdxparticle = {
         name = "lan_thermonuclear_nuke_top_particle"
         type = "nuke_big_top_file"
-        scale = 4.00
+        scale = 3.00
     }
     pdxparticle = {
         name = "lan_tsar_bomba_nuke_particle"

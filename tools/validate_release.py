@@ -102,10 +102,10 @@ entity_path = MOD / "gfx/entities/zz_lan_nuclear_blast_entities.asset"
 particle_text = particle_path.read_text(encoding="utf-8-sig")
 entity_text = entity_path.read_text(encoding="utf-8-sig")
 expected = {
-    "pure_fission": ("nuke_file", "nuke_top_file", "nuke_mesh", "0.5", "2.00"),
-    "thermonuclear": ("nuke_big_file", "nuke_big_top_file", "nuke_big_mesh", "0.7", "4.00"),
-    "tsar_bomba": ("nuke_big_file", "nuke_big_top_file", "nuke_big_mesh", "0.7", "8.00"),
-    "antimatter": ("nuke_big_file", "nuke_big_top_file", "nuke_big_mesh", "0.7", "12.00"),
+    "pure_fission": ("nuke_file", "nuke_top_file", "nuke_mesh", "1.00"),
+    "thermonuclear": ("nuke_big_file", "nuke_big_top_file", "nuke_big_mesh", "3.00"),
+    "tsar_bomba": ("nuke_big_file", "nuke_big_top_file", "nuke_big_mesh", "8.00"),
+    "antimatter": ("nuke_big_file", "nuke_big_top_file", "nuke_big_mesh", "12.00"),
 }
 try:
     particle_blocks = blocks(particle_text, "pdxparticle")
@@ -114,7 +114,7 @@ try:
     check("exactly four distinct L.A.S. entities are defined", len(entity_blocks) == 4 and len({block_field(b, "name") for b in entity_blocks}) == 4)
     pmap = {block_field(b, "name"): b for b in particle_blocks}
     emap = {block_field(b, "name"): b for b in entity_blocks}
-    for tier, (main_type, top_type, mesh, entity_scale, scale) in expected.items():
+    for tier, (main_type, top_type, mesh, scale) in expected.items():
         main_name, top_name = f"lan_{tier}_nuke_particle", f"lan_{tier}_nuke_top_particle"
         main = pmap.get(main_name, "")
         top = pmap.get(top_name, "")
@@ -122,7 +122,7 @@ try:
         check(f"{tier}: correct upper particle type and multiplier", block_field(top, "type") == top_type and block_field(top, "scale") == scale)
         entity_name = f"lan_{tier}_nuke_entity"
         entity = emap.get(entity_name, "")
-        check(f"{tier}: correct entity mesh and native scale", block_field(entity, "pdxmesh") == mesh and block_field(entity, "scale") == entity_scale)
+        check(f"{tier}: correct entity mesh and tier scale", block_field(entity, "pdxmesh") == mesh and block_field(entity, "scale") == scale)
         refs = set(re.findall(r'\bparticle\s*=\s*"([^"]+)"', entity))
         check(f"{tier}: entity emits both tier particle registrations", refs == {main_name, top_name})
         if tier != "pure_fission":

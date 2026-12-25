@@ -146,9 +146,34 @@ for raid_id, (pp, bombers, critical, sfx) in tiers.items():
             launch = extract_block(ob, "launch_nuke = {")
             visual = extract_block(ob, "visual_effect = {")
             check(f"{raid_id}/{outcome_name}: native launch parameters retained", field(launch, "province") == "var:ROOT.target_province" and field(launch, "use_nuke") == "no" and field(launch, "nuke_type") == "nuclear_bomb")
-            check(f"{raid_id}/{outcome_name}: custom sound and entity resolve", field(ob, "custom_sound") == sfx and field(visual, "entity") == raid_id.replace("_raid", "_nuke_entity") and field(visual, "animation") == "attack")
+            check(f"{raid_id}/{outcome_name}: custom visual entity resolves", field(visual, "entity") == raid_id.replace("_raid", "_nuke_entity") and field(visual, "animation") == "attack")
     except ValueError as exc:
         check(f"{raid_id}: nested raid blocks are balanced ({exc})", False)
+
+# Visual scale chain: root entity + both attached particle registrations share one tier multiplier.
+visual_entity_text = read(MOD / "gfx/entities/zz_lan_nuclear_blast_entities.asset")
+visual_particle_text = read(MOD / "gfx/entities/zz_lan_arsenal_particles.gfx")
+visual_entities = {field(b, "name"): b for b in line_blocks(visual_entity_text, "entity")}
+visual_particles = {field(b, "name"): b for b in line_blocks(visual_particle_text, "pdxparticle")}
+visual_profiles = {
+    "pure_fission": ("1.00", "nuke_file", "nuke_top_file", "nuke_mesh"),
+    "thermonuclear": ("3.00", "nuke_big_file", "nuke_big_top_file", "nuke_big_mesh"),
+    "tsar_bomba": ("8.00", "nuke_big_file", "nuke_big_top_file", "nuke_big_mesh"),
+    "antimatter": ("12.00", "nuke_big_file", "nuke_big_top_file", "nuke_big_mesh"),
+}
+for tier, (scale, main_type, top_type, mesh) in visual_profiles.items():
+    entity_name = f"lan_{tier}_nuke_entity"
+    main_name = f"lan_{tier}_nuke_particle"
+    top_name = f"lan_{tier}_nuke_top_particle"
+    entity_block = visual_entities.get(entity_name, "")
+    main_block = visual_particles.get(main_name, "")
+    top_block = visual_particles.get(top_name, "")
+    check(f"{tier}: root entity uses {scale} scale and expected mesh", field(entity_block, "scale") == scale and field(entity_block, "pdxmesh") == mesh)
+    check(f"{tier}: main blast particle uses {scale} scale and expected source", field(main_block, "scale") == scale and field(main_block, "type") == main_type)
+    check(f"{tier}: upper cloud particle uses {scale} scale and expected source", field(top_block, "scale") == scale and field(top_block, "type") == top_type)
+    expected_tier_sound = tiers[f"lan_{tier}_raid"][3]
+    actual_entity_sounds = re.findall(r'soundeffect\s*=\s*"([^"]+)"', entity_block)
+    check(f"{tier}: tier detonation sound remains attached to its entity", expected_tier_sound in actual_entity_sounds)
 
 # PP costs and decision identifiers.
 expected_costs = {"lan_pure_fission_decision": 200, "lan_thermonuclear_decision": 350, "lan_tsar_bomba_decision": 750, "lan_antimatter_decision": 1500}
@@ -186,8 +211,7 @@ for name in expected_sfx:
         check(f"{name}: references defined source sound", bool(sound_ref and sound_ref.group(1) in source_names))
     except ValueError:
         check(f"{name}: has a sounds block", False)
-all_custom_sounds = re.findall(r"\bcustom_sound\s*=\s*([A-Za-z0-9_]+)", raid)
-check("every raid custom_sound reference resolves", len(all_custom_sounds) == 12 and set(all_custom_sounds) == expected_sfx)
+check("raid outcomes do not use raid-resolution custom_sound hooks", "custom_sound" not in raid)
 check("impact WAV exists", (MOD / "sound/lan_arsenal_blast.wav").is_file())
 
 # Raid target localisation keys and scripted-effect tooltip keys.
