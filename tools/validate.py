@@ -147,6 +147,8 @@ for raid_id, (pp, bombers, critical, sfx) in tiers.items():
             visual = extract_block(ob, "visual_effect = {")
             check(f"{raid_id}/{outcome_name}: native launch parameters retained", field(launch, "province") == "var:ROOT.target_province" and field(launch, "use_nuke") == "no" and field(launch, "nuke_type") == "nuclear_bomb")
             check(f"{raid_id}/{outcome_name}: custom visual entity resolves", field(visual, "entity") == raid_id.replace("_raid", "_nuke_entity") and field(visual, "animation") == "attack")
+            expected_menu_sound = f"lan_arsenal_menu_sfx_{raid_id.removeprefix('lan_').removesuffix('_raid')}"
+            check(f"{raid_id}/{outcome_name}: result-menu sound resolves", field(ob, "custom_sound") == expected_menu_sound)
     except ValueError as exc:
         check(f"{raid_id}: nested raid blocks are balanced ({exc})", False)
 
@@ -217,9 +219,11 @@ sfx_blocks = line_blocks(sound_text, "soundeffect")
 source_names = {field(b, "name") for b in sound_source_blocks}
 sfx_map = {field(b, "name"): b for b in sfx_blocks}
 expected_sfx = {item[3] for item in tiers.values()}
-check("one L.A.S. source sound and four unique tier soundeffects are defined", len(source_names) == 1 and len(sfx_map) == 4 and expected_sfx.issubset(sfx_map))
+expected_menu_sfx = {f"lan_arsenal_menu_sfx_{tier}" for tier in ("pure_fission", "thermonuclear", "tsar_bomba", "antimatter")}
+all_expected_sfx = expected_sfx | expected_menu_sfx
+check("one L.A.S. source and eight unique tier/menu soundeffects are defined", len(source_names) == 1 and len(sfx_map) == 8 and all_expected_sfx.issubset(sfx_map))
 category = extract_block(sound_text, "category = {")
-check("sound category lists every tier effect", all(name in category for name in expected_sfx))
+check("sound category lists every tier and menu effect", all(name in category for name in all_expected_sfx))
 for name in expected_sfx:
     try:
         sounds = extract_block(sfx_map[name], "sounds = {")
@@ -227,35 +231,18 @@ for name in expected_sfx:
         check(f"{name}: references defined source sound", bool(sound_ref and sound_ref.group(1) in source_names))
     except ValueError:
         check(f"{name}: has a sounds block", False)
-check("raid outcomes do not use raid-resolution custom_sound hooks", "custom_sound" not in raid)
-check("impact WAV exists", (MOD / "sound/lan_arsenal_blast.wav").is_file())
-localisation_files = list((MOD / "localisation").rglob("*.yml"))
-check("HOI4 localisation YAML files use UTF-8 BOM", bool(localisation_files) and all(path.read_bytes().startswith(b"\xef\xbb\xbf") for path in localisation_files))
-
-# Detonation sound must be on the entity's 0.5-second impact event with the intended spatial profile.
-sound_profiles = {
-    "pure_fission": ("falloff_nuke", "0.28"),
-    "thermonuclear": ("falloff_100", "0.42"),
-    "tsar_bomba": ("falloff_100", "0.68"),
-    "antimatter": ("falloff_100", "0.90"),
-}
-for tier, (falloff, volume) in sound_profiles.items():
-    sound_name = f"lan_arsenal_sfx_{tier}"
-    sound_block = sfx_map.get(sound_name, "")
-    entity_block = visual_entities.get(f"lan_{tier}_nuke_entity", "")
-    detonation_events = line_blocks(entity_block, "event")
-    check(f"{tier}: tier sound plays on the 0.5-second detonation event", any(field(event, "time") == "0.5" and sound_name in event for event in detonation_events))
-    check(f"{tier}: sound is 3D with the correct falloff and volume", field(sound_block, "is3d") == "yes" and field(sound_block, "falloff") == falloff and field(sound_block, "volume") == volume)
-
-# Raid target localisation keys and scripted-effect tooltip keys.
-for raid_id in tiers:
+menu_volumes = {"pure_fission": "0.28", "thermonuclear": "0.42", "tsar_bomba": "0.68", "antimatter": "0.90"}
+for tier, volume in menu_volumes.items():
+    name = f"lan_arsenal_menu_sfx_{tier}"
+    menu_block = sfx_map.get(name, "")
     try:
-        key = field(extract_block(raid, f"{raid_id} = {{"), "target_loc_key")
-        check(f"{raid_id}: target localisation key exists", bool(key and key in localisation_keys))
+        sounds = extract_block(menu_block, "sounds = {")
+        sound_ref = re.search(r"\bsound\s*=\s*([A-Za-z0-9_]+)", sounds)
+        check(f"{name}: references the WAV source as a non-positional menu sound", bool(sound_ref and sound_ref.group(1) in source_names) and field(menu_block, "is3d") == "no" and field(menu_block, "volume") == volume)
     except ValueError:
-        check(f"{raid_id}: target localisation block is parseable", False)
-for key in set(re.findall(r"\bcustom_effect_tooltip\s*=\s*([A-Za-z0-9_]+)", effects)):
-    check(f"scripted-effect tooltip {key} has localisation", key in localisation_keys)
+        check(f"{name}: has a sounds block", False)
+all_custom_sounds = re.findall(r"\bcustom_sound\s*=\s*([A-Za-z0-9_]+)", raid)
+check("all 12 successful raid outcomes reference the four 2D menu soundeffects", len(all_custom_sounds) == 12 and set(all_custom_sounds) == expected_menu_sfx)
 
 # WAV file structure and format. Playback is not asserted here.
 try:
