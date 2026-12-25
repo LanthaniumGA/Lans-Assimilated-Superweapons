@@ -57,6 +57,13 @@ jobs:
           LAS_RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: python tools/package.py
 
+      - name: Retarget the release tag to this validated source commit
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git tag --force --annotate "$TAG" --message "Lan's Arsenal (L.A.S.) $TAG" "$GITHUB_SHA"
+          git push --force origin "refs/tags/$TAG"
+
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v3
         with:
@@ -65,5 +72,6 @@ jobs:
           name: Lan's Arsenal (L.A.S) v${{ steps.version.outputs.version }}
           body_path: releases/${{ steps.version.outputs.tag }}.md
           files: dist/Lans_Arsenal_LAS_v${{ steps.version.outputs.version }}.zip
+          overwrite_files: true
           fail_on_unmatched_files: true
           make_latest: true
