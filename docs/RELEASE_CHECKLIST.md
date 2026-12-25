@@ -7,9 +7,13 @@
 - [x] Base success, base disaster and critical-success factors match the release configuration.
 - [x] Authorisation costs, bomber requirements and blast-ring tiers match the release configuration.
 - [x] Building-damage effects use the appropriate shared and non-shared building commands.
-- [x] Audio references resolve to the four sound effects and the included WAV file.
-- [x] Visual entities refer to the intended particle registrations and vanilla particle sources.
-- [x] Localisation keys used by the raids and scripted effects are present.
+- [x] All 12 raid outcomes retain the documented native `launch_nuke` parameters and tier visual references.
+- [x] Each tier has matching root-entity, main-particle and upper-particle scale values.
+- [x] Pure Fission uses the standard nuclear sources; the three higher tiers use the vanilla large-nuke sources.
+- [x] Initial big-nuke flash lights have tier-specific radius/falloff values.
+- [x] Tier detonation sound events are attached at time 0.5, not to raid-result `custom_sound` hooks.
+- [x] Sound effects use the expected 3D/falloff/volume profiles and the included WAV file.
+- [x] Localisation YAML is UTF-8 with BOM and the referenced keys are present.
 
 ## Package checks
 
@@ -21,9 +25,11 @@
 
 ## Checks that require the game
 
-- [ ] Confirm that the custom impact sound plays.
-- [ ] Compare the four explosion sizes at the same map zoom.
-- [ ] Check clipping, culling and performance.
+- [ ] Confirm the custom tier sound plays at the detonation event rather than at the raid-result menu.
+- [ ] Check whether the built-in `launch_nuke` path adds overlapping native sound or visuals.
+- [ ] Compare all four explosion sizes and initial light footprints at the same map zoom.
+- [ ] Check that the main blast and upper cloud preserve their proportions.
+- [ ] Check clipping, culling and performance at each tier.
 - [ ] Check building and unit effects in affected states.
 - [ ] Check raid outcomes under each global raid-risk setting.
 - [ ] Check compatibility with other nuclear mods.

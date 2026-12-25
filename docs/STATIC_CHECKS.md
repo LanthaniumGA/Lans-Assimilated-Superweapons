@@ -7,7 +7,8 @@ The validation scripts check the following parts of the source tree.
 - Four unique raid definitions and their authorisation decisions.
 - Preparation time, command power, base success, base disaster and critical-success factors.
 - Strategic-bomber minimums and nuclear-bomb requirements.
-- Native `launch_nuke` parameters, outcome sound references and visual-entity references.
+- Native `launch_nuke` parameters and tier-specific visual-entity references.
+- Absence of raid-result `custom_sound` hooks.
 
 ## Scripted effects
 
@@ -17,10 +18,13 @@ The validation scripts check the following parts of the source tree.
 
 ## Audio and visual assets
 
-- Each raid outcome refers to the matching sound effect.
-- Sound effects refer to the declared source sound and included WAV file.
+- Root entity, main-blast particle and upper-cloud particle scale values match the 1× / 3× / 8× / 12× progression.
+- Each tier points to the expected vanilla standard or large-nuke particle sources and mesh.
+- The three higher tiers point to L.A.S.-specific initial flash lights with the expected radius/falloff values.
+- Entity events reference the correct tier detonation sound at the blast event.
+- Sound effects reference the declared WAV source, use 3D playback, and retain the intended tier falloff and volume profiles.
 - WAV format is checked as RIFF/WAVE, stereo, 44.1 kHz and 32-bit IEEE float.
-- Particle registrations and entity references are checked for all four tiers.
+- Localisation YAML files are checked for the required UTF-8 BOM.
 - The standard and large-nuke particle sources are checked against optional local vanilla reference archives when those archives are available.
 
 ## Package
