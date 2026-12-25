@@ -7,12 +7,14 @@
 - [x] Base success, base disaster and critical-success factors match the release configuration.
 - [x] Authorisation costs, bomber requirements and blast-ring tiers match the release configuration.
 - [x] Building-damage effects use the appropriate shared and non-shared building commands.
-- [x] All 12 raid outcomes retain the documented native `launch_nuke` parameters and tier visual references.
-- [x] Each tier has matching root-entity, main-particle and upper-particle scale values.
+- [x] All 12 successful raid outcomes retain the documented native \`launch_nuke\` parameters and tier visual references.
+- [x] Each tier has matching root-entity, main-particle and upper-particle scale values in source.
 - [x] Pure Fission uses the standard nuclear sources; the three higher tiers use the vanilla large-nuke sources.
 - [x] Initial big-nuke flash lights have tier-specific radius/falloff values.
-- [x] Tier detonation sound events are attached at time 0.5, not to raid-result `custom_sound` hooks.
-- [x] Sound effects use the expected 3D/falloff/volume profiles and the included WAV file.
+- [x] Tier detonation sound events are attached at time 0.5.
+- [x] All 12 successful outcomes reference the correct tier-specific, non-positional result-menu sound.
+- [x] The four on-map effects use 3D/falloff/volume profiles; the four menu effects use non-3D playback and matching tier volumes.
+- [x] Both audio paths use the included original WAV file.
 - [x] Localisation YAML is UTF-8 with BOM and the referenced keys are present.
 
 ## Package checks
@@ -25,10 +27,12 @@
 
 ## Checks that require the game
 
-- [ ] Confirm the custom tier sound plays at the detonation event rather than at the raid-result menu.
-- [ ] Check whether the built-in `launch_nuke` path adds overlapping native sound or visuals.
-- [ ] Compare all four explosion sizes and initial light footprints at the same map zoom.
-- [ ] Check that the main blast and upper cloud preserve their proportions.
+- [ ] Confirm the custom 2D WAV plays when each successful raid-result menu opens.
+- [ ] Confirm whether the generic cheer sound still plays alongside the custom menu sound.
+- [ ] Confirm the custom 3D impact sound plays at detonation and check overlap with native audio.
+- [ ] Compare the initial-frame particle size separately from the later explosion; current testing shows only the first frame is visibly enlarged.
+- [ ] Isolate the custom visual entity from the built-in \`launch_nuke\` effect to identify why the later explosion returns to its vanilla appearance.
+- [ ] Compare initial light footprints at the same map zoom.
 - [ ] Check clipping, culling and performance at each tier.
 - [ ] Check building and unit effects in affected states.
 - [ ] Check raid outcomes under each global raid-risk setting.
