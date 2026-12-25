@@ -128,7 +128,7 @@ try:
         if tier != "pure_fission":
             expected_light = f"lan_{tier}_nuke_big_light"
             check(f"{tier}: native big-nuke flash sound and later flash light retained", "nuke_big_light_flash" in entity and "nuke_flash" in entity)
-            check(f"{tier}: tier-specific scaled initial flash light attached", re.search(rf"\\blight\\s*=\\s*{re.escape(expected_light)}\\b", entity) is not None)
+            check(f"{tier}: tier-specific scaled initial flash light attached", re.search(rf"\blight\s*=\s*{re.escape(expected_light)}\b", entity) is not None)
         check(f"{tier}: tier-specific detonation sound remains attached", f"lan_arsenal_sfx_{tier}" in entity)
 except (OSError, ValueError) as exc:
     check(f"tier visual source blocks are parseable: {exc}", False)
@@ -149,7 +149,7 @@ try:
         light_block = light_map.get(light_name, "")
         check(f"{tier}: custom initial flash light scales radius/falloff", block_field(light_block, "radius") == radius and block_field(light_block, "falloff") == falloff)
         entity_block = next((b for b in entity_blocks if block_field(b, "name") == f"lan_{tier}_nuke_entity"), "")
-        check(f"{tier}: entity points to its custom initial flash light", re.search(rf"\\blight\\s*=\\s*{re.escape(light_name)}\\b", entity_block) is not None)
+        check(f"{tier}: entity points to its custom initial flash light", re.search(rf"\blight\s*=\s*{re.escape(light_name)}\b", entity_block) is not None)
 except (OSError, ValueError) as exc:
     check(f"L.A.S. initial flash lights are parseable: {exc}", False)
 

@@ -187,9 +187,9 @@ for tier, (radius, falloff) in visual_light_profiles.items():
     light_name = f"lan_{tier}_nuke_big_light"
     light_block = visual_lights.get(light_name, "")
     entity_block = visual_entities.get(f"lan_{tier}_nuke_entity", "")
-    check(f"{tier}: initial flash uses its L.A.S. light", re.search(rf"\\blight\\s*=\\s*{re.escape(light_name)}\\b", entity_block) is not None)
+    check(f"{tier}: initial flash uses its L.A.S. light", re.search(rf"\blight\s*=\s*{re.escape(light_name)}\b", entity_block) is not None)
     check(f"{tier}: initial flash light radius/falloff is {radius}/{falloff}", field(light_block, "radius") == radius and field(light_block, "falloff") == falloff)
-check("Pure Fission retains vanilla standard nuclear light", re.search(r"\\blight\\s*=\\s*nuke_light\\b", visual_entities["lan_pure_fission_nuke_entity"]) is not None)
+check("Pure Fission retains vanilla standard nuclear light", re.search(r"\blight\s*=\s*nuke_light\b", visual_entities["lan_pure_fission_nuke_entity"]) is not None)
 
 # PP costs and decision identifiers.
 expected_costs = {"lan_pure_fission_decision": 200, "lan_thermonuclear_decision": 350, "lan_tsar_bomba_decision": 750, "lan_antimatter_decision": 1500}
