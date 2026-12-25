@@ -230,7 +230,7 @@ for name in expected_sfx:
 check("raid outcomes do not use raid-resolution custom_sound hooks", "custom_sound" not in raid)
 check("impact WAV exists", (MOD / "sound/lan_arsenal_blast.wav").is_file())
 localisation_files = list((MOD / "localisation").rglob("*.yml"))
-check("HOI4 localisation YAML files use UTF-8 BOM", bool(localisation_files) and all(path.read_bytes().startswith(b"\\xef\\xbb\\xbf") for path in localisation_files))
+check("HOI4 localisation YAML files use UTF-8 BOM", bool(localisation_files) and all(path.read_bytes().startswith(b"\xef\xbb\xbf") for path in localisation_files))
 
 # Detonation sound must be on the entity's 0.5-second impact event with the intended spatial profile.
 sound_profiles = {
