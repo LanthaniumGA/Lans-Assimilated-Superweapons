@@ -1,5 +1,7 @@
 # Lan's Arsenal (L.A.S.)
 
+**L.A.S.** stands for **Lan's Assimilated Superweapons**. The project is released under the name **Lan's Arsenal**.
+
 Lan's Arsenal adds four nuclear bomber raids to Hearts of Iron IV: **Pure Fission**, **Thermonuclear**, **Tsar Bomba**, and **Antimatter** (a fictional weapon).
 
 ## Raid options
@@ -13,7 +15,13 @@ Lan's Arsenal adds four nuclear bomber raids to Hearts of Iron IV: **Pure Fissio
 
 Each raid requires one ordinary nuclear bomb. The critical-success factors are 12%, 10%, 8% and 5%, respectively. Final raid outcomes can also be affected by the game's global raid-risk setting.
 
-The four raids have separate authorisation decisions and blast effects. Their nuclear visuals use a 1× / 3× / 8× / 12× scale progression: Pure Fission uses the standard nuclear assets, while the three higher tiers use the vanilla large-nuke assets. The entity, main blast, upper cloud and initial illumination are scaled together, preserving the same basic explosion proportions.\n\nThe custom impact sound is triggered by the detonation entity event rather than the raid-result menu. It uses 3D playback with tier-specific volume and distance profiles.
+## Visuals and audio
+
+The source configuration uses a **1× / 3× / 8× / 12×** visual scale progression. Pure Fission uses the standard nuclear assets; the three higher tiers use the vanilla large-nuke assets. The matching tier multiplier is applied to each custom root entity and its main-blast and upper-cloud particle registrations. The higher tiers also have L.A.S.-specific initial-flash light profiles.
+
+Each custom detonation entity triggers its tier-specific impact sound during the detonation event, rather than from the raid-result menu. The three large-nuke tiers retain the vanilla initial-flash sound. Custom impact effects use 3D playback with tier-specific volume and distance profiles.
+
+These are source-level settings. Exact rendered size, clipping, performance and audible playback should be checked in-game.
 
 ## Requirements
 
@@ -24,7 +32,7 @@ The mod does not use the Götterdämmerung Special Projects framework.
 
 ## Installation
 
-1. Download **Lans_Arsenal_LAS_v2.6.0.zip** from the [v2.6.0 release](https://github.com/LanthaniumGA/private-moddingbonzana/releases/tag/v2.6.0).
+1. Download **Lans_Arsenal_LAS_v2.6.0.zip** from the [v2.6.0 release](https://github.com/LanthaniumGA/Lans-Assimilated-Superweapons/releases/tag/v2.6.0).
 2. Extract the contents of the ZIP into the Hearts of Iron IV user-data `mod` folder. This is usually `Documents/Paradox Interactive/Hearts of Iron IV/mod/`.
 3. Keep the mod folder and the matching `.mod` file next to each other.
 4. Enable **Lan's Arsenal (L.A.S.)** in the launcher.
@@ -33,11 +41,12 @@ Do not extract the ZIP one directory above the `mod` folder.
 
 ## Notes
 
-This mod was a clusterfuck of me learning how to mod hearts of iron 4 and reverse-engineering the source game files to understand how to nukesalot, if you are a better modder than i am, do feel free to make forks of this mod or improve it on your own! a fair disclaimer, i have used co-pilot to help me set up the repo, and extensive LLM use to find the code and resources i needed.
+This started as a hands-on Hearts of Iron IV modding project. I examined the game's files to understand how its nuclear raid and explosion systems work. Forks, variants, fixes and improvements are welcome.
 
+I used GitHub Copilot to help set up the repository and language-model tools for research and code discovery. The source, configuration and release documentation are kept here for others to inspect and build on.
 
-## Licence
+## License
 
-Lan's Arsenal is distributed under the [MIT License](LICENSE). You may use, modify and redistribute the project, including in closed-source derivatives. Keep the copyright and licence notice with distributed copies.
+The project is distributed under the [MIT License](LICENSE). The license and copyright notice should accompany redistributed copies. Asset origins are recorded in [the asset manifest](docs/ASSET_MANIFEST.md).
 
-Original project: **LanthaniumGA**.
+Hearts of Iron IV is a trademark of Paradox Interactive. This is an independent fan-made mod and is not affiliated with or endorsed by Paradox Interactive.
