@@ -5,10 +5,12 @@ LAN'S ARSENAL (L.A.S.) — VERSION 2.6.0
 - Retained the existing authorisation costs, bomber requirements and blast-ring tiers.
 - Corrected the building-damage calculations for non-shared building types.
 - Added synchronized dynamic-token entries for anti-air buildings and radar stations.
-- Moved the tier-specific impact sound to each custom entity's detonation event and removed raid-result custom_sound hooks.
-- Retained the vanilla big-nuke initial flash sound and assigned 3D falloff profiles to the L.A.S. detonation sounds.
+- Kept the tier-specific 3D impact sound on each custom entity's detonation event.
+- Restored the original WAV as a 2D custom sound for each limited-success, success and critical-success raid-result outcome.
+- Defined separate 3D detonation and 2D result-menu sound effects so the menu sound is not subject to positional falloff.
+- Retained the vanilla big-nuke initial flash sound.
 - Used the vanilla large-nuke mesh and particle sources for the three higher tiers.
-- Applied the 1× / 3× / 8× / 12× progression to each root entity and both attached particle registrations.
+- Applied the 1× / 3× / 8× / 12× configured scale values to each root entity and both attached particle registrations. In-game testing shows that particle scale enlarges the initial frame / burst only; sustained size scaling remains unresolved.
 - Added tier-specific large-nuke initial flash lights with matching radius/falloff scaling.
 - Updated source validation, release packaging checks and documentation.
 
