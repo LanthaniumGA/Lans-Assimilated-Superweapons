@@ -1,0 +1,72 @@
+# L.A.S.-specific copies of the vanilla big-nuke initial light.
+# Radius and falloff follow the same 1x / 3x / 8x / 12x visual progression.
+# The vanilla colour, intensity, position and fade animation are preserved.
+
+light = {
+    name = "lan_thermonuclear_nuke_big_light"
+    color = {
+        r = { 1.0 }
+        g = { 0 }
+        b = { 0 }
+    }
+    intensity = 70, fade
+    radius = 270
+    falloff = 240
+    position = { x = 0 y = 0 z = 0 }
+    animation = {
+        name = "fade"
+        start = 0
+        duration = 12
+        repeat = no
+        op = "MUL"
+        minValue = 0
+        maxValue = 1
+        curve = { 0 0 0.200 1 0.600 1 1 0 }
+    }
+}
+
+light = {
+    name = "lan_tsar_bomba_nuke_big_light"
+    color = {
+        r = { 1.0 }
+        g = { 0 }
+        b = { 0 }
+    }
+    intensity = 70, fade
+    radius = 720
+    falloff = 640
+    position = { x = 0 y = 0 z = 0 }
+    animation = {
+        name = "fade"
+        start = 0
+        duration = 12
+        repeat = no
+        op = "MUL"
+        minValue = 0
+        maxValue = 1
+        curve = { 0 0 0.200 1 0.600 1 1 0 }
+    }
+}
+
+light = {
+    name = "lan_antimatter_nuke_big_light"
+    color = {
+        r = { 1.0 }
+        g = { 0 }
+        b = { 0 }
+    }
+    intensity = 70, fade
+    radius = 1080
+    falloff = 960
+    position = { x = 0 y = 0 z = 0 }
+    animation = {
+        name = "fade"
+        start = 0
+        duration = 12
+        repeat = no
+        op = "MUL"
+        minValue = 0
+        maxValue = 1
+        curve = { 0 0 0.200 1 0.600 1 1 0 }
+    }
+}

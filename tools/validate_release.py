@@ -126,10 +126,32 @@ try:
         refs = set(re.findall(r'\bparticle\s*=\s*"([^"]+)"', entity))
         check(f"{tier}: entity emits both tier particle registrations", refs == {main_name, top_name})
         if tier != "pure_fission":
-            check(f"{tier}: native big-nuke flash/light events retained", all(token in entity for token in ("nuke_big_light", "nuke_big_light_flash", "nuke_flash")))
+            expected_light = f"lan_{tier}_nuke_big_light"
+            check(f"{tier}: native big-nuke flash sound and later flash light retained", "nuke_big_light_flash" in entity and "nuke_flash" in entity)
+            check(f"{tier}: tier-specific scaled initial flash light attached", re.search(rf"\\blight\\s*=\\s*{re.escape(expected_light)}\\b", entity) is not None)
         check(f"{tier}: tier-specific detonation sound remains attached", f"lan_arsenal_sfx_{tier}" in entity)
 except (OSError, ValueError) as exc:
     check(f"tier visual source blocks are parseable: {exc}", False)
+
+# L.A.S.-specific large-nuke initial flash lights.
+light_path = MOD / "gfx/entities/zz_lan_arsenal_nuke_lights.asset"
+light_text = light_path.read_text(encoding="utf-8-sig")
+try:
+    light_blocks = blocks(light_text, "light")
+    light_map = {block_field(b, "name"): b for b in light_blocks}
+    light_profiles = {
+        "thermonuclear": ("lan_thermonuclear_nuke_big_light", "270", "240"),
+        "tsar_bomba": ("lan_tsar_bomba_nuke_big_light", "720", "640"),
+        "antimatter": ("lan_antimatter_nuke_big_light", "1080", "960"),
+    }
+    check("exactly three L.A.S. big-nuke light definitions exist", len(light_blocks) == 3 and len(light_map) == 3)
+    for tier, (light_name, radius, falloff) in light_profiles.items():
+        light_block = light_map.get(light_name, "")
+        check(f"{tier}: custom initial flash light scales radius/falloff", block_field(light_block, "radius") == radius and block_field(light_block, "falloff") == falloff)
+        entity_block = next((b for b in entity_blocks if block_field(b, "name") == f"lan_{tier}_nuke_entity"), "")
+        check(f"{tier}: entity points to its custom initial flash light", re.search(rf"\\blight\\s*=\\s*{re.escape(light_name)}\\b", entity_block) is not None)
+except (OSError, ValueError) as exc:
+    check(f"L.A.S. initial flash lights are parseable: {exc}", False)
 
 # Optional local vanilla graphics reference. Game files are not stored in the repository.
 gfx_reference = ROOT / "reference/vanilla/gfx.zip"
