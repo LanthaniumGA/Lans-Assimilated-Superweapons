@@ -29,8 +29,8 @@ The mod uses the game's nuclear raid system and does not use the Götterdämmeru
 
 VISUAL AND AUDIO IMPLEMENTATION
 
-Pure Fission uses the standard vanilla nuclear entity and particle sources at the 1.00 baseline. Thermonuclear, Tsar Bomba and Antimatter use the vanilla big-nuke mesh and particle sources, with matching entity, main-particle and upper-particle scale values of 3.00, 8.00 and 12.00. Their initial big-nuke flash lights use corresponding tier-specific radius and falloff values.
+Pure Fission uses the standard vanilla nuclear entity and particle sources at the 1.00 baseline. Thermonuclear, Tsar Bomba and Antimatter use the vanilla big-nuke mesh and particle sources, with configured entity, main-particle and upper-particle scale values of 3.00, 8.00 and 12.00. In-game testing shows that particle scale enlarges the initial frame / burst, but the rest of the explosion returns to approximately its normal vanilla size. Sustained size scaling is not confirmed. The higher tiers also use corresponding tier-specific initial flash light radius and falloff values.
 
-The custom tier impact sounds are attached to the detonation entity events. They are not attached to raid-result sound hooks. The large-nuke initial flash sound remains the vanilla sound effect.
+The original custom WAV plays as a 3D sound at each custom entity's detonation event and as a 2D sound when a limited-success, success or critical-success raid-result menu opens. Separate sound-effect definitions are used for the map and menu audio. The large-nuke initial flash sound remains the vanilla sound effect.
 
-The final rendered sizes and audible playback still require in-game verification.
+Final sustained rendered sizes and audible playback still require in-game verification.
