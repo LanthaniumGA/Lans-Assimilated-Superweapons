@@ -207,12 +207,21 @@ sound_profiles = {
     "tsar_bomba": ("falloff_100", "0.68"),
     "antimatter": ("falloff_100", "0.90"),
 }
-check("four unique tier soundeffects are defined", len(soundeffect_blocks) == 4 and len(soundeffect_map) == 4)
+check("eight unique detonation and result-menu soundeffects are defined", len(soundeffect_blocks) == 8 and len(soundeffect_map) == 8)
 for tier, (falloff, volume) in sound_profiles.items():
     sound_name = f"lan_arsenal_sfx_{tier}"
     sound_block = soundeffect_map.get(sound_name, "")
     check(f"{tier}: soundeffect uses 3D playback and correct falloff/volume", block_field(sound_block, "is3d") == "yes" and block_field(sound_block, "falloff") == falloff and block_field(sound_block, "volume") == volume and "lan_arsenal_blast_source" in sound_block)
-check("raid source contains no result-menu custom_sound hooks", "custom_sound" not in raids)
+expected_menu_sfx = {
+    "lan_arsenal_menu_sfx_pure_fission",
+    "lan_arsenal_menu_sfx_thermonuclear",
+    "lan_arsenal_menu_sfx_tsar_bomba",
+    "lan_arsenal_menu_sfx_antimatter",
+}
+menu_sfx = {name: block for name, block in soundeffect_map.items() if name in expected_menu_sfx}
+check("four non-positional result-menu soundeffects use the L.A.S. WAV", len(menu_sfx) == 4 and all(block_field(block, "is3d") == "no" and "lan_arsenal_blast_source" in block for block in menu_sfx.values()))
+outcome_sounds = re.findall(r"\bcustom_sound\s*=\s*([A-Za-z0-9_]+)", raids)
+check("all 12 successful raid outcomes reference the four menu soundeffects", len(outcome_sounds) == 12 and set(outcome_sounds) == expected_menu_sfx)
 
 # Verify WAV container metadata without making a claim about audible playback.
 try:
