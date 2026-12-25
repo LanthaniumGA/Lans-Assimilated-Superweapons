@@ -126,7 +126,8 @@ try:
         refs = set(re.findall(r'\bparticle\s*=\s*"([^"]+)"', entity))
         check(f"{tier}: entity emits both tier particle registrations", refs == {main_name, top_name})
         if tier != "pure_fission":
-            check(f"{tier}: native big-nuke flash/light/sound events retained", all(token in entity for token in ("nuke_big_light", "nuke_big_light_flash", "nuke_big_explosion_and_fire", "nuke_flash")))
+            check(f"{tier}: native big-nuke flash/light events retained", all(token in entity for token in ("nuke_big_light", "nuke_big_light_flash", "nuke_flash")))
+        check(f"{tier}: tier-specific detonation sound remains attached", f"lan_arsenal_sfx_{tier}" in entity)
 except (OSError, ValueError) as exc:
     check(f"tier visual source blocks are parseable: {exc}", False)
 
