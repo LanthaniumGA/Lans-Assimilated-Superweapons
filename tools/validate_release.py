@@ -129,7 +129,9 @@ try:
             expected_light = f"lan_{tier}_nuke_big_light"
             check(f"{tier}: native big-nuke flash sound and later flash light retained", "nuke_big_light_flash" in entity and "nuke_flash" in entity)
             check(f"{tier}: tier-specific scaled initial flash light attached", re.search(rf"\blight\s*=\s*{re.escape(expected_light)}\b", entity) is not None)
-        check(f"{tier}: tier-specific detonation sound remains attached", f"lan_arsenal_sfx_{tier}" in entity)
+        sound_name = f"lan_arsenal_sfx_{tier}"
+        entity_events = blocks(entity, "event")
+        check(f"{tier}: tier-specific detonation sound is on the 0.5-second event", any(block_field(event, "time") == "0.5" and sound_name in event for event in entity_events))
 except (OSError, ValueError) as exc:
     check(f"tier visual source blocks are parseable: {exc}", False)
 
@@ -194,6 +196,23 @@ else:
 
 compatibility = (ROOT / "docs/COMPATIBILITY.md").read_text(encoding="utf-8-sig")
 check("compatibility notes identify base-game fallout modifier provenance", "common/dynamic_modifiers/wuw_dynamic_modifiers.txt" in compatibility and "1.20.2.1" in compatibility)
+
+# Tier-specific soundeffect profiles and no result-menu sound hooks.
+sound_asset_text = (MOD / "sound/lan_arsenal_blast.asset").read_text(encoding="utf-8-sig")
+soundeffect_blocks = blocks(sound_asset_text, "soundeffect")
+soundeffect_map = {block_field(b, "name"): b for b in soundeffect_blocks}
+sound_profiles = {
+    "pure_fission": ("falloff_nuke", "0.28"),
+    "thermonuclear": ("falloff_100", "0.42"),
+    "tsar_bomba": ("falloff_100", "0.68"),
+    "antimatter": ("falloff_100", "0.90"),
+}
+check("four unique tier soundeffects are defined", len(soundeffect_blocks) == 4 and len(soundeffect_map) == 4)
+for tier, (falloff, volume) in sound_profiles.items():
+    sound_name = f"lan_arsenal_sfx_{tier}"
+    sound_block = soundeffect_map.get(sound_name, "")
+    check(f"{tier}: soundeffect uses 3D playback and correct falloff/volume", block_field(sound_block, "is3d") == "yes" and block_field(sound_block, "falloff") == falloff and block_field(sound_block, "volume") == volume and "lan_arsenal_blast_source" in sound_block)
+check("raid source contains no result-menu custom_sound hooks", "custom_sound" not in raids)
 
 # Verify WAV container metadata without making a claim about audible playback.
 try:

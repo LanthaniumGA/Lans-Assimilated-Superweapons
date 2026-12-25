@@ -229,6 +229,23 @@ for name in expected_sfx:
         check(f"{name}: has a sounds block", False)
 check("raid outcomes do not use raid-resolution custom_sound hooks", "custom_sound" not in raid)
 check("impact WAV exists", (MOD / "sound/lan_arsenal_blast.wav").is_file())
+localisation_files = list((MOD / "localisation").rglob("*.yml"))
+check("HOI4 localisation YAML files use UTF-8 BOM", bool(localisation_files) and all(path.read_bytes().startswith(b"\\xef\\xbb\\xbf") for path in localisation_files))
+
+# Detonation sound must be on the entity's 0.5-second impact event with the intended spatial profile.
+sound_profiles = {
+    "pure_fission": ("falloff_nuke", "0.28"),
+    "thermonuclear": ("falloff_100", "0.42"),
+    "tsar_bomba": ("falloff_100", "0.68"),
+    "antimatter": ("falloff_100", "0.90"),
+}
+for tier, (falloff, volume) in sound_profiles.items():
+    sound_name = f"lan_arsenal_sfx_{tier}"
+    sound_block = sfx_map.get(sound_name, "")
+    entity_block = visual_entities.get(f"lan_{tier}_nuke_entity", "")
+    detonation_events = line_blocks(entity_block, "event")
+    check(f"{tier}: tier sound plays on the 0.5-second detonation event", any(field(event, "time") == "0.5" and sound_name in event for event in detonation_events))
+    check(f"{tier}: sound is 3D with the correct falloff and volume", field(sound_block, "is3d") == "yes" and field(sound_block, "falloff") == falloff and field(sound_block, "volume") == volume)
 
 # Raid target localisation keys and scripted-effect tooltip keys.
 for raid_id in tiers:
